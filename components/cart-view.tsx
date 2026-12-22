@@ -16,7 +16,9 @@ export default function CartView({whatsapp}:{whatsapp:string}){
   if(!whatsapp)return;
   const lines=items.map(item=>"- "+item.name+" x"+item.quantity+" — "+money(item.price*item.quantity));
   const message="Hola, quiero consultar disponibilidad y realizar este pedido en SOLVIBEL:\n"+lines.join("\n")+"\nTotal de productos: "+money(total)+"\nPor favor confirmen cobertura y disponibilidad.";
-  window.open("https://wa.me/"+whatsapp.replace(/[^0-9]/g,"")+"?text="+encodeURIComponent(message),"_blank","noopener,noreferrer");
+  const digits=whatsapp.replace(/[^0-9]/g,"");
+  const phone=digits.startsWith("57")?digits:"57"+digits;
+  window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank","noopener,noreferrer");
  }
  return <section className="cart-layout"><div className="cart-items">
   <div className="section-head cart-heading"><span className="eyebrow">Tu selección</span><h2>Tu bolsa.</h2><p>Revisa tus favoritos antes de consultar tu pedido.</p></div>
