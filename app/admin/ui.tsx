@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import HomepageEditor from "./homepage-editor";
 
 type Product = {
   id: string;
@@ -143,6 +144,7 @@ export default function AdminDashboard({ email, fullName }: { email: string; ful
         <nav>
           <a className="active" href="/admin">Resumen</a>
           <a href="/admin#productos">Productos</a>
+          <a href="/admin#inicio">Imágenes del inicio</a>
           <a href="/admin#pedidos">Pedidos</a>
           <a href="/admin#ajustes">Configuración</a>
           <a href="/">Ver tienda ↗</a>
@@ -202,6 +204,7 @@ export default function AdminDashboard({ email, fullName }: { email: string; ful
             </div>
           )}
         </section>
+        <HomepageEditor />
         <section className="admin-panel" id="pedidos"><span className="eyebrow">Ventas</span><h2>Pedidos</h2><p>La gestión de pedidos se habilitará en la siguiente fase del panel.</p></section>
         <section className="admin-panel" id="ajustes"><span className="eyebrow">Tu tienda</span><h2>Configuración</h2><p>El número de WhatsApp, redes sociales y datos de la tienda se conectarán aquí.</p></section>
       </section>
