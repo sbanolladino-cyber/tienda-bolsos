@@ -86,3 +86,28 @@
 @media(max-width:900px){.hero-enhanced{grid-template-columns:1fr;gap:35px}.hero-art-dynamic{height:420px}.destinations{grid-template-columns:1fr}.map-panel iframe{height:340px}.categories-interactive .category{min-height:320px}}
 @media(max-width:640px){.hero-enhanced{padding:48px 22px}.hero-enhanced h1{font-size:57px}.hero-art-dynamic{height:330px}.hero-proof{margin-top:25px;line-height:1.6}.marquee-track{min-width:300%;gap:24px}.category-section{padding-top:65px;padding-bottom:65px}.categories-interactive .category{min-height:290px}.destinations{padding:65px 22px}.map-panel{padding:9px}.map-panel iframe{height:300px}.destination-list a{grid-template-columns:28px 1fr auto 16px}.homepage-media-grid{grid-template-columns:1fr}.homepage-media-card{grid-template-columns:100px 1fr}.homepage-media-preview{height:110px}}
 @media(prefers-reduced-motion:reduce){.marquee-track{animation:none}.categories-interactive .category,.product-card{transition:none}}
+
+/* Cursor de boutique: bolso con detalle de cierre */
+html.bag-cursor-enabled,html.bag-cursor-enabled body,html.bag-cursor-enabled a,html.bag-cursor-enabled button{cursor:none!important}
+.bag-cursor{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;z-index:99999;pointer-events:none;opacity:0;transition:opacity .18s ease;will-change:transform}
+.bag-cursor.is-visible{opacity:1}.bag-cursor svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 3px #3b0d1d30)}
+.bag-cursor svg path{fill:#faf8f4;stroke:#641b32;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.bag-cursor svg .zipper-track{fill:none;stroke:#d8c2a5;stroke-width:2.4}.bag-cursor svg .zipper-pull{fill:none;stroke:#9a6b72;stroke-width:1.8}
+.collection-calendar{background:var(--ivory);min-height:65vh}
+.calendar-intro{display:flex;justify-content:space-between;align-items:center;gap:25px;padding:20px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:28px}
+.calendar-intro span{font-size:9px;letter-spacing:.18em;color:var(--wine);font-weight:700}.calendar-intro p{font-size:12px;color:var(--muted);max-width:520px;line-height:1.7;margin:0}
+.collection-timeline{max-width:1000px;margin:0 auto;display:flex;flex-direction:column}
+.collection-event{display:grid;grid-template-columns:90px 170px 1fr 28px;gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line);transition:padding .2s,color .2s}
+.collection-event:hover{padding-left:10px;color:var(--wine)}
+.collection-date{display:flex;flex-direction:column;align-items:center;color:var(--wine)}.collection-date small{font-size:9px;letter-spacing:.14em}.collection-date strong{font:600 38px 'Cormorant Garamond',serif;line-height:1.1}.collection-date span{font-size:10px;color:var(--muted)}
+.collection-event-image{height:140px;background:#e9e1d9;display:grid;place-items:center;overflow:hidden}.collection-event-image img{width:100%;height:100%;object-fit:cover}.collection-event-image span{font:600 46px 'Cormorant Garamond',serif;color:var(--wine)}
+.collection-event-copy h3{font:600 30px 'Cormorant Garamond',serif;color:var(--wine-deep);margin:7px 0}.collection-event-copy p{font-size:12px;line-height:1.7;color:var(--muted);max-width:500px}.collection-event-copy b{font-size:10px;color:var(--wine);letter-spacing:.08em}.collection-event-arrow{font-size:22px;color:var(--wine)}
+.collection-detail-hero{background:var(--ivory);padding:65px clamp(24px,8vw,120px);display:grid;grid-template-columns:1fr minmax(260px,.8fr);gap:45px;align-items:center}
+.collection-detail-hero h1{font:600 clamp(48px,6vw,76px)/.98 'Cormorant Garamond',serif;color:var(--wine-deep);margin:16px 0}
+.collection-detail-hero p{font-size:14px;line-height:1.8;color:var(--muted);max-width:500px}.collection-detail-hero small{font-size:9px;letter-spacing:.15em;color:var(--wine)}.collection-detail-hero img{width:100%;max-height:390px;object-fit:cover}
+.collection-product-picker{border:1px solid var(--line);padding:16px;background:#fff}.collection-product-picker>b{font-size:12px;color:var(--wine-deep)}.collection-product-picker>p{margin:6px 0 14px}
+.collection-product-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:220px;overflow:auto}
+.collection-product-options label{display:flex;flex-direction:row;align-items:center;gap:9px;font-size:11px;letter-spacing:0;padding:8px;background:var(--ivory)}
+.collection-product-options input{width:auto}.collection-form-actions{display:flex;align-items:center;gap:15px}.form-feedback{color:var(--wine)!important}
+@media(max-width:760px){.bag-cursor{display:none}.collection-event{grid-template-columns:55px 100px 1fr;gap:12px}.collection-event-image{height:105px}.collection-event-copy h3{font-size:23px}.collection-event-copy p{display:none}.collection-event-arrow{display:none}.calendar-intro{display:block}.calendar-intro p{margin-top:10px}.collection-detail-hero{grid-template-columns:1fr;padding:45px 22px}.collection-detail-hero img{max-height:280px}.collection-product-options{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.bag-cursor{transition:none}.collection-event{transition:none}}
