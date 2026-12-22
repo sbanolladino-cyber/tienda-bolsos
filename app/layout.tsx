@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import BagCursor from "@/components/bag-cursor";
 
 export const metadata: Metadata = {
   title: "SOLVIBEL | Bolsos y accesorios",
@@ -9,7 +10,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="es">
-      <body>{children}</body>
+      <body>{children}<BagCursor /></body>
     </html>
   );
 }
