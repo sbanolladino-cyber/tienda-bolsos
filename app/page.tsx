@@ -9,16 +9,18 @@ export default function Home() {
         <nav className="nav" aria-label="Navegación principal">
           <a href="#coleccion">Colección</a><a href="#categorias">Categorías</a><a href="#nosotros">Nosotros</a>
         </nav>
-        <div className="actions"><a href="#buscar">Buscar</a><a href="#favoritos">♡</a><a href="#carrito">Bolsa (0)</a></div>
+        <div className="actions"><a href="#buscar">Buscar</a><a href="#favoritos" aria-label="Favoritos">♡</a><a href="#carrito">Bolsa (0)</a></div>
       </header>
       <section className="hero">
-        <div>
+        <div className="hero-copy">
           <span className="eyebrow">SOLVIBEL · Selección multimarca</span>
-          <h1>Tu estilo,<br/>en cada detalle.</h1>
-          <p>Una selección multimarca de bolsos para acompañar tus días, tus planes y tu manera de expresarte.</p>
+          <h1>Encuentra ese bolso<br/>que habla de ti.</h1>
+          <p>Una selección multimarca de bolsos y accesorios para acompañar tus días, tus planes y tu manera de expresarte.</p>
           <a className="cta" href="#categorias">Explorar colección</a>
         </div>
-        <div className="hero-art" role="img" aria-label="Ilustración abstracta de un bolso" />
+        <div className="hero-art" role="img" aria-label="Composición editorial inspirada en bolsos y accesorios">
+          <div className="hero-stamp"><span>S</span><small>SOLVIBEL</small></div>
+        </div>
       </section>
       <section className="section" id="categorias">
         <div className="section-head"><span className="eyebrow">Encuentra tu favorito</span><h2>Compra por categoría</h2><p>Una colección pensada para diferentes estilos y momentos.</p></div>
