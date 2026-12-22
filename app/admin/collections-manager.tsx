@@ -26,7 +26,8 @@ export default function CollectionsManager(){
       supabase.from("products").select("id,name").order("name")
     ]);
     setCollections((c??[]) as Collection[]);setProducts((p??[]) as Product[]);
-    if(collectionError)setMessage("Para activar el calendario, ejecuta primero el archivo supabase/collections.sql en Supabase. Detalle: "+collectionError.message);\n    else if(productError)setMessage("No se pudieron cargar los productos: "+productError.message);
+    if(collectionError)setMessage("Para activar el calendario, ejecuta primero el archivo supabase/collections.sql en Supabase. Detalle: "+collectionError.message);
+    else if(productError)setMessage("No se pudieron cargar los productos: "+productError.message);
   }
   useEffect(()=>{void load();},[]);
   function reset(){setEditing(null);setName("");setSlug("");setDescription("");setReleaseDate(new Date().toISOString().slice(0,10));setStatus("new");setPublished(false);setSelected([]);setCover(null);setMessage("");}
