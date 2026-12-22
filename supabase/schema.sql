@@ -140,3 +140,22 @@ on conflict (slug) do nothing;
 
 -- Storage: crear bucket público llamado "product-images" en Storage.
 -- Permitir lectura pública y escritura/eliminación solo a usuarios admin mediante políticas RLS de storage.objects.
+
+
+-- Bucket público para fotografías de productos.
+insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
+values ('product-images','product-images',true,5242880,array['image/jpeg','image/png','image/webp'])
+on conflict (id) do nothing;
+
+create policy "Public can view product images" on storage.objects
+for select using (bucket_id = 'product-images');
+
+create policy "Admins can upload product images" on storage.objects
+for insert with check (bucket_id = 'product-images' and public.is_admin());
+
+create policy "Admins can update product images" on storage.objects
+for update using (bucket_id = 'product-images' and public.is_admin())
+with check (bucket_id = 'product-images' and public.is_admin());
+
+create policy "Admins can delete product images" on storage.objects
+for delete using (bucket_id = 'product-images' and public.is_admin());
