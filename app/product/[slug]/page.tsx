@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
+import AddToCart from "@/components/add-to-cart";
 
 type ProductImage = { id: string; image_url: string; alt_text: string | null; sort_order: number };
 type ProductVariant = { id: string; color_name: string; color_hex: string | null; stock: number; active: boolean };
@@ -40,7 +41,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <div className="topbar">SOLVIBEL · Una selección especial de bolsos y accesorios</div>
       <header className="header">
         <Link className="wordmark" href="/">SOLVIBEL</Link>
-        <nav className="nav"><Link href="/#coleccion">Colección</Link><Link href="/#categorias">Categorías</Link></nav>
+        <nav className="nav"><Link href="/#coleccion">Colección</Link><Link href="/#categorias">Categorías</Link><Link href="/nosotros">Nosotros</Link></nav>
         <div className="actions"><Link href="/carrito">Bolsa</Link></div>
       </header>
       <div className="breadcrumbs"><Link href="/">Inicio</Link> / Colección / {product.name}</div>
@@ -69,10 +70,11 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             {variants.every((variant) => variant.stock <= 0) && <span className="variant-chip">Consulta disponibilidad</span>}
           </div>
           <p className="availability-note">La disponibilidad y el pedido se confirman personalmente antes de finalizar la compra.</p>
-          <Link className="cta" href="/#coleccion">Volver a la colección</Link>
+          <AddToCart product={{ id: product.id, name: product.name, slug: product.slug, price: Number(product.price), image: images[0]?.image_url || "" }} />
+          <Link className="text-link" href="/#coleccion">Volver a la colección ↗</Link>
         </div>
       </section>
-      <footer className="footer"><Link className="wordmark" href="/">SOLVIBEL</Link><span>© {new Date().getFullYear()} · SOLVIBEL</span></footer>
+      <footer className="footer"><Link className="wordmark" href="/">SOLVIBEL</Link><span>© {new Date().getFullYear()} · SOLVIBEL</span><Link href="/politicas-de-privacidad">Políticas de privacidad</Link><Link href="/nosotros">Nosotros</Link></footer>
     </main>
   );
 }
