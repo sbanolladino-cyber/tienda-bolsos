@@ -21,11 +21,11 @@ export default function CollectionsManager(){
   const [busy,setBusy]=useState(false);
   const [message,setMessage]=useState("");
   async function load(){
-    const [{data:c},{data:p}]=await Promise.all([
+    const [{data:c,error:collectionError},{data:p,error:productError}]=await Promise.all([
       supabase.from("collections").select("id,name,slug,description,release_date,status,cover_image,published").order("release_date",{ascending:false}),
       supabase.from("products").select("id,name").order("name")
     ]);
-    setCollections((c??[]) as Collection[]);setProducts((p??[]) as Product[]);
+    setCollections((c??[]) as Collection[]);setProducts((p??[]) as Product[]);\n    if(collectionError)setMessage("Para activar el calendario, ejecuta primero el archivo supabase/collections.sql en Supabase. Detalle: "+collectionError.message);\n    else if(productError)setMessage("No se pudieron cargar los productos: "+productError.message);
   }
   useEffect(()=>{void load();},[]);
   function reset(){setEditing(null);setName("");setSlug("");setDescription("");setReleaseDate(new Date().toISOString().slice(0,10));setStatus("new");setPublished(false);setSelected([]);setCover(null);setMessage("");}
