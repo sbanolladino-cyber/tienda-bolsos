@@ -6,6 +6,7 @@ export default function BagCursor() {
   const [visible, setVisible] = useState(false);
   const [position, setPosition] = useState({ x: 0, y: 0 });
   useEffect(() => {
+    if (window.location.pathname.startsWith("/admin")) return;
     const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     if (!finePointer) return;
     document.documentElement.classList.add("bag-cursor-enabled");
