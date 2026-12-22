@@ -3,9 +3,9 @@ import { createClient } from "@/lib/supabase/server";
 import CartView from "@/components/cart-view";
 export const metadata={title:"Tu bolsa | SOLVIBEL",description:"Revisa los bolsos que seleccionaste en SOLVIBEL."};
 export default async function CartPage(){
- let whatsapp="3216522200";
+ let whatsapp="+573216522200";
  if(process.env.NEXT_PUBLIC_SUPABASE_URL&&process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY){
-  try{const supabase=await createClient();const {data}=await supabase.from("store_settings").select("whatsapp_number").eq("id",1).maybeSingle();whatsapp=data?.whatsapp_number?.trim()||"3216522200";}catch{}
+  try{const supabase=await createClient();const {data}=await supabase.from("store_settings").select("whatsapp_number").eq("id",1).maybeSingle();whatsapp=data?.whatsapp_number?.trim()||"+573216522200";}catch{}
  }
  return <main className="site"><div className="topbar">SOLVIBEL · Tu selección, a un paso</div><header className="header"><Link className="wordmark" href="/">SOLVIBEL</Link><nav className="nav"><Link href="/">Inicio</Link><Link href="/#categorias">Categorías</Link><Link href="/colecciones">Calendario</Link><Link href="/nosotros">Nosotros</Link></nav><div className="actions"><Link href="/carrito">Bolsa</Link></div></header><div className="breadcrumbs"><Link href="/">Inicio</Link> / Tu bolsa</div><CartView whatsapp={whatsapp}/><footer className="footer"><Link className="wordmark" href="/">SOLVIBEL</Link><span>© {new Date().getFullYear()} · SOLVIBEL</span><Link href="/politicas-de-privacidad">Políticas de privacidad</Link><Link href="/">Volver al inicio</Link></footer></main>;
 }
