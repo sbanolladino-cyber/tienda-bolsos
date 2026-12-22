@@ -1,38 +1,18 @@
-const categories = ["Mujer", "Hombre", "Niños"];
+import Link from "next/link";
+import { createClient } from "@/lib/supabase/server";
 
-export default function Home() {
-  return (
-    <main className="site">
-      <div className="topbar">SOLVIBEL · Una selección especial de bolsos y accesorios</div>
-      <header className="header">
-        <a className="wordmark" href="/" aria-label="SOLVIBEL, inicio">SOLVIBEL</a>
-        <nav className="nav" aria-label="Navegación principal">
-          <a href="#coleccion">Colección</a><a href="#categorias">Categorías</a><a href="#nosotros">Nosotros</a>
-        </nav>
-        <div className="actions"><a href="#buscar">Buscar</a><a href="#favoritos" aria-label="Favoritos">♡</a><a href="#carrito">Bolsa (0)</a></div>
-      </header>
-      <section className="hero">
-        <div className="hero-copy">
-          <span className="eyebrow">SOLVIBEL · Selección multimarca</span>
-          <h1>Encuentra ese bolso<br/>que habla de ti.</h1>
-          <p>Una selección multimarca de bolsos y accesorios para acompañar tus días, tus planes y tu manera de expresarte.</p>
-          <a className="cta" href="#categorias">Explorar colección</a>
-        </div>
-        <div className="hero-art" role="img" aria-label="Fotografía editorial de un bolso de cuero en un ambiente neutro">
-          <span className="photo-credit">IMAGEN EDITORIAL · UNSPLASH</span>
-          <div className="hero-stamp"><span>S</span><small>SOLVIBEL</small></div>
-        </div>
-      </section>
-      <section className="section" id="categorias">
-        <div className="section-head"><span className="eyebrow">Encuentra tu favorito</span><h2>Compra por categoría</h2><p>Una colección pensada para diferentes estilos y momentos.</p></div>
-        <div className="categories">{categories.map((category, index) => <a className={`category category-${index + 1}`} href="#coleccion" key={category}><span>{category} <b>↗</b></span></a>)}</div>
-      </section>
-      <section className="editorial" id="coleccion">
-        <div className="editorial-image" role="img" aria-label="Detalle editorial de bolso de cuero"></div>
-        <div className="editorial-copy"><span className="eyebrow">El detalle importa</span><h2>Estilo que permanece.</h2><p>Piezas seleccionadas para acompañarte más allá de una temporada. Descubre una forma personal de llevar tus esenciales.</p><a className="text-link" href="#categorias">Descubrir SOLVIBEL ↗</a></div>
-      </section>
-      <section className="note" id="nosotros"><span className="eyebrow">El universo SOLVIBEL</span><p>Estamos preparando nuestra primera colección. Muy pronto encontrarás aquí bolsos seleccionados, marcas y detalles de cada pieza.</p></section>
-      <footer className="footer"><span className="wordmark">SOLVIBEL</span><span>© {new Date().getFullYear()} · SOLVIBEL</span><span>Atención personalizada</span></footer>
-    </main>
-  );
+type Product = {id:string;name:string;slug:string;reference:string|null;price:number;compare_at_price:number|null;product_images:{image_url:string;alt_text:string|null}[]};
+export default async function Home() {
+ let products:Product[]=[];
+ if(process.env.NEXT_PUBLIC_SUPABASE_URL&&process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY){try{const supabase=await createClient();const {data}=await supabase.from("products").select("id,name,slug,reference,price,compare_at_price,product_images(image_url,alt_text)").eq("published",true).order("featured",{ascending:false}).order("created_at",{ascending:false}).limit(8);products=(data??[]) as Product[]}catch{}}
+ return <main className="site">
+  <div className="topbar">SOLVIBEL · Una selección especial de bolsos y accesorios</div>
+  <header className="header"><Link className="wordmark" href="/">SOLVIBEL</Link><nav className="nav"><a href="#coleccion">Colección</a><a href="#categorias">Categorías</a><a href="#nosotros">Nosotros</a></nav><div className="actions"><a href="#coleccion">Buscar</a><a href="/favoritos" aria-label="Favoritos">♡</a><a href="/carrito">Bolsa</a></div></header>
+  <section className="hero"><div className="hero-copy"><span className="eyebrow">SOLVIBEL · Selección multimarca</span><h1>Encuentra ese bolso<br/>que habla de ti.</h1><p>Una selección multimarca de bolsos y accesorios para acompañar tus días, tus planes y tu manera de expresarte.</p><a className="cta" href="#coleccion">Explorar colección</a></div><div className="hero-art" role="img" aria-label="Fotografía editorial de bolso de cuero en ambiente neutro"><span className="photo-credit">SOLVIBEL · BAGS & ACCESSORIES</span><div className="hero-stamp"><span>S</span><small>SOLVIBEL</small></div></div></section>
+  <section className="section" id="categorias"><div className="section-head"><span className="eyebrow">Encuentra tu favorito</span><h2>Compra por categoría</h2><p>Una colección pensada para diferentes estilos y momentos.</p></div><div className="categories"><a className="category category-1" href="#coleccion"><span>Mujer ↗</span></a><a className="category category-2" href="#coleccion"><span>Hombre ↗</span></a><a className="category category-3" href="#coleccion"><span>Niños ↗</span></a></div></section>
+  <section className="section products-section" id="coleccion"><div className="section-head"><span className="eyebrow">Selección SOLVIBEL</span><h2>Descubre la colección</h2><p>Piezas elegidas para acompañar tu estilo.</p></div>{products.length===0?<div className="empty-store"><h3>Estamos preparando la colección.</h3><p>Muy pronto encontrarás aquí nuestros primeros bolsos y accesorios.</p></div>:<div className="product-grid">{products.map(product=><Link className="product-card" href={`/producto/${product.slug}`} key={product.id}><div className="product-photo">{product.product_images?.[0]?.image_url?<img src={product.product_images[0].image_url} alt={product.product_images[0].alt_text||product.name}/>:<div className="image-placeholder">SOLVIBEL</div>}</div><div className="product-meta">{product.reference&&<small>REF. {product.reference}</small>}<h3>{product.name}</h3><strong>{new Intl.NumberFormat("es-CO",{style:"currency",currency:"COP",maximumFractionDigits:0}).format(product.price)}</strong></div></Link>)}</div>}</section>
+  <section className="editorial"><div className="editorial-image" role="img" aria-label="Detalle editorial de bolso"></div><div className="editorial-copy"><span className="eyebrow">El detalle importa</span><h2>Estilo que permanece.</h2><p>Piezas seleccionadas para acompañarte más allá de una temporada. Descubre una forma personal de llevar tus esenciales.</p><a className="text-link" href="#coleccion">Descubrir SOLVIBEL ↗</a></div></section>
+  <section className="note" id="nosotros"><span className="eyebrow">El universo SOLVIBEL</span><p>Una tienda multimarca de bolsos y accesorios, con una selección cuidada y atención cercana.</p></section>
+  <footer className="footer"><Link className="wordmark" href="/">SOLVIBEL</Link><span>© {new Date().getFullYear()} · SOLVIBEL</span><span>Atención personalizada</span><Link href="/admin/login">Acceso administrador</Link></footer>
+ </main>;
 }
