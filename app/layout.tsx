@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./store-pages.css";
 import BagCursor from "@/components/bag-cursor";
 
 export const metadata: Metadata = {
