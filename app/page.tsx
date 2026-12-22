@@ -1,0 +1,31 @@
+const categories = ["Mujer", "Hombre", "Niños"];
+
+export default function Home() {
+  return (
+    <main className="site">
+      <div className="topbar">Una selección especial · Compra con atención personalizada</div>
+      <header className="header">
+        <a className="wordmark" href="/" aria-label="Inicio">TU TIENDA</a>
+        <nav className="nav" aria-label="Navegación principal">
+          <a href="#coleccion">Colección</a><a href="#categorias">Categorías</a><a href="#nosotros">Nosotros</a>
+        </nav>
+        <div className="actions"><a href="#buscar">Buscar</a><a href="#favoritos">♡</a><a href="#carrito">Bolsa (0)</a></div>
+      </header>
+      <section className="hero">
+        <div>
+          <span className="eyebrow">Accesorios para acompañarte</span>
+          <h1>Tu estilo,<br/>en cada detalle.</h1>
+          <p>Una tienda multimarca de bolsos seleccionados para acompañar tus días, tus planes y tu manera de expresarte.</p>
+          <a className="cta" href="#categorias">Explorar colección</a>
+        </div>
+        <div className="hero-art" role="img" aria-label="Ilustración abstracta de un bolso" />
+      </section>
+      <section className="section" id="categorias">
+        <div className="section-head"><span className="eyebrow">Encuentra tu favorito</span><h2>Compra por categoría</h2><p>Una colección pensada para diferentes estilos y momentos.</p></div>
+        <div className="categories">{categories.map((category) => <a className="category" href="#coleccion" key={category}><span>{category} ↗</span></a>)}</div>
+      </section>
+      <section className="note" id="nosotros"><span className="eyebrow">Nuestra selección</span><p>Estamos preparando la primera colección. Muy pronto encontrarás aquí productos, marcas y detalles de cada pieza.</p></section>
+      <footer className="footer"><span className="wordmark">TU TIENDA</span><span>© {new Date().getFullYear()} · Tienda multimarca</span><span>Atención personalizada</span></footer>
+    </main>
+  );
+}
