@@ -139,3 +139,9 @@
   .cart-line-total{grid-column:2;justify-self:start;padding:0;margin-top:-4px}
   .cart-quantity{flex-wrap:wrap}
 }
+
+/* Miniaturas de los bolsos en el pedido de colaboradores */
+.collaborator-line{display:grid;grid-template-columns:58px minmax(0,1fr) 30px;align-items:center;gap:13px}
+.collaborator-line-image,.collaborator-line-placeholder{width:58px;height:64px;object-fit:cover;background:#f2ece6;display:grid;place-items:center}
+.collaborator-line-placeholder{font:600 25px 'Cormorant Garamond',serif;color:var(--wine)}
+@media(max-width:520px){.collaborator-line{grid-template-columns:52px minmax(0,1fr) 30px;gap:10px}.collaborator-line-image,.collaborator-line-placeholder{width:52px;height:58px}}
