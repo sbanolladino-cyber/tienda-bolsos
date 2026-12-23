@@ -7,3 +7,62 @@
 .add-cart-button{border:0;cursor:pointer;align-items:center;justify-content:center}.detail-info .add-cart-button{margin-top:12px}
 @media(max-width:850px){.about-hero{grid-template-columns:1fr}.about-art{min-height:380px}.about-art-inner{min-height:330px}.legal-page{grid-template-columns:1fr;gap:20px}.legal-heading{position:static}.cart-layout{grid-template-columns:1fr;gap:30px}.cart-summary{position:static}}
 @media(max-width:600px){.about-hero{padding:50px 22px}.about-art{min-height:300px;padding:16px}.about-art-inner{min-height:270px}.about-values{grid-template-columns:1fr}.about-values article{padding:28px 24px}.legal-page{padding:48px 22px 70px}.cart-layout{padding:35px 20px 70px}.cart-item{grid-template-columns:82px 1fr;gap:13px}.cart-thumb{width:82px;height:105px}.cart-line-total{grid-column:2}.cart-item-info h3{font-size:21px}.cart-quantity{gap:8px}.cart-quantity .cart-remove{margin-left:0}.cart-summary{padding:22px}}
+
+
+/* Nosotros: narrativa editorial con movimiento y cifras protagonistas */
+.about-page{overflow:hidden}
+.about-hero{position:relative;isolation:isolate}
+.about-copy{animation:about-rise .85s cubic-bezier(.2,.7,.2,1) both}
+.about-kicker{letter-spacing:.2em}
+.about-copy h1{letter-spacing:-.035em}
+.about-copy .about-lead{font-size:15px;color:var(--wine-deep);line-height:1.9}
+.about-copy .cta{margin-top:10px;transition:transform .3s,box-shadow .3s}
+.about-copy .cta:hover{transform:translateY(-4px);box-shadow:0 12px 28px #3b0d1d20}
+.about-art{min-height:590px;background:radial-gradient(circle at 50% 45%,#8b3a54 0,#572035 43%,#2b0b17 100%);box-shadow:0 25px 70px #3b0d1d20;animation:about-art-in 1s .12s both}
+.about-art:before,.about-art:after{border-color:#d8c2a555;animation:about-orbit 22s linear infinite}
+.about-art:after{animation-direction:reverse;animation-duration:30s}
+.about-art-inner{min-height:520px;border-color:#d8c2a588;transition:transform .6s}
+.about-art:hover .about-art-inner{transform:scale(.975)}
+.about-art-inner span{letter-spacing:.2em;text-shadow:0 8px 30px #1a0710aa}
+.about-art-stamp{position:absolute;right:22px;top:24px;border:1px solid #d8c2a588;border-radius:50%;width:92px;height:92px;display:grid;place-items:center;text-align:center;color:#f8eee5;font-size:8px;line-height:1.6;letter-spacing:.13em;transform:rotate(12deg);animation:stamp-float 5s ease-in-out infinite}
+.about-orbit{position:absolute;border:1px solid #d8c2a533;border-radius:50%;width:560px;height:180px;z-index:0;transform:rotate(-28deg)}
+.about-orbit-two{transform:rotate(28deg);width:490px}
+.about-impact{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:13px;padding:85px clamp(24px,7vw,105px);background:#f7f3ee}
+.impact-intro{padding:25px 18px 25px 0;align-self:center}
+.impact-intro h2,.journey-heading h2{font:600 clamp(42px,5vw,64px)/.98 'Cormorant Garamond',serif;color:var(--wine-deep);margin:18px 0}
+.impact-intro h2 em,.journey-heading h2 em{color:#9a6572}
+.impact-intro p,.journey-copy p{font-size:12px;line-height:1.9;color:var(--muted);max-width:260px}
+.impact-card{position:relative;min-height:360px;padding:27px 24px 30px;background:#fff;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+.impact-card:before{content:'';position:absolute;inset:0;background:linear-gradient(145deg,#6b263d,#35101e);z-index:-2;opacity:0;transition:opacity .45s}
+.impact-card:after{content:'';position:absolute;width:210px;height:210px;border:1px solid #d8c2a555;border-radius:50%;right:-95px;top:-90px;z-index:-1;transition:transform .65s}
+.impact-card:hover{transform:translateY(-12px);box-shadow:0 25px 55px #3b0d1d1c}
+.impact-card:hover:before{opacity:1}
+.impact-card:hover:after{transform:scale(1.7) rotate(30deg)}
+.impact-label{position:absolute;top:25px;left:24px;font-size:8px;letter-spacing:.17em;color:#8d5362;transition:color .4s}
+.impact-number{font:600 clamp(72px,8vw,112px)/.82 'Cormorant Garamond',serif;letter-spacing:-.06em;color:var(--wine-deep);transition:color .4s,transform .5s;transform-origin:left bottom}
+.impact-number span{font-size:.55em;color:#a76b7b}
+.impact-word{font-size:clamp(48px,5vw,68px);letter-spacing:-.025em;line-height:.82}
+.impact-card h3{font:600 23px 'Cormorant Garamond',serif;color:var(--wine-deep);margin:24px 0 7px;transition:color .4s}
+.impact-card p{font-size:11px;line-height:1.8;color:var(--muted);margin:0;max-width:260px;transition:color .4s}
+.impact-index{position:absolute;bottom:18px;right:22px;font-size:8px;letter-spacing:.14em;color:#a98c8d;transition:color .4s}
+.impact-card:hover .impact-label,.impact-card:hover h3,.impact-card:hover p,.impact-card:hover .impact-index,.impact-card:hover .impact-number,.impact-card:hover .impact-number span{color:#fbf3ed}
+.impact-card:hover .impact-number{transform:translateY(-5px) scale(1.035)}
+.about-journey{display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:center;padding:90px clamp(24px,9vw,135px);background:#fff}
+.journey-heading h2{margin-bottom:0}
+.journey-copy{max-width:430px}
+.journey-copy p{font-size:14px;max-width:unset;margin-bottom:22px}
+.journey-copy .text-link{color:var(--wine);font-size:11px;letter-spacing:.08em;text-transform:uppercase;text-decoration:underline;text-underline-offset:6px;transition:letter-spacing .3s}
+.journey-copy .text-link:hover{letter-spacing:.15em}
+.about-bottom{position:relative;overflow:hidden}
+.about-bottom:before,.about-bottom:after{content:'';position:absolute;border:1px solid #8d536222;width:330px;height:330px;border-radius:50%;top:-210px;left:calc(50% - 165px);pointer-events:none}
+.about-bottom:after{width:440px;height:440px;top:-265px;left:calc(50% - 220px)}
+.about-bottom>*{position:relative}
+.about-bottom .text-link{display:inline-block;margin-top:15px;text-decoration:underline;text-underline-offset:6px;transition:transform .3s}
+.about-bottom .text-link:hover{transform:translateY(-4px)}
+@keyframes about-rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes about-art-in{from{opacity:0;transform:translateX(30px) scale(.97)}to{opacity:1;transform:translateX(0) scale(1)}}
+@keyframes about-orbit{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes stamp-float{0%,100%{translate:0 0;rotate:12deg}50%{translate:0 -9px;rotate:17deg}}
+@media(max-width:1050px){.about-impact{grid-template-columns:repeat(2,1fr)}.impact-intro{padding:10px 15px}.impact-card{min-height:330px}}
+@media(max-width:650px){.about-hero{gap:35px}.about-art{min-height:340px}.about-art-inner{min-height:300px}.about-orbit{width:360px;height:130px}.about-orbit-two{width:320px}.about-art-stamp{width:72px;height:72px;font-size:7px;right:12px;top:12px}.about-impact{grid-template-columns:1fr;padding:55px 22px;gap:12px}.impact-intro{padding:0 0 18px}.impact-card{min-height:310px;padding:25px}.impact-number{font-size:100px}.impact-word{font-size:68px}.about-journey{grid-template-columns:1fr;gap:18px;padding:60px 24px}}
+@media(prefers-reduced-motion:reduce){.about-page *,.about-page *:before,.about-page *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
