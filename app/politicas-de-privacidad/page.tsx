@@ -5,7 +5,7 @@ export const metadata = { title: "Políticas de privacidad | SOLVIBEL", descript
 export default function PrivacyPage() {
  return <main className="site">
   <div className="topbar">SOLVIBEL · Tu confianza también hace parte de cada pedido</div>
-  <header className="header"><Link className="wordmark" href="/">SOLVIBEL</Link><nav className="nav"><Link href="/">Inicio</Link><Link href="/#categorias">Categorías</Link><Link href="/colecciones">Calendario</Link><Link href="/nosotros">Nosotros</Link></nav><div className="actions"><Link href="/carrito">Bolsa</Link></div></header>
+  <header className="header"><Link className="wordmark" href="/"><img className="brand-logo-image" src="/solvibel-logo.svg" alt="SOLVIBEL"/></Link><nav className="nav"><Link href="/">Inicio</Link><Link href="/#categorias">Categorías</Link><Link href="/colecciones">Calendario</Link><Link href="/nosotros">Nosotros</Link></nav><div className="actions"><Link href="/carrito">Bolsa</Link></div></header>
   <div className="breadcrumbs"><Link href="/">Inicio</Link> / Políticas de privacidad</div>
   <section className="legal-page"><div className="legal-heading"><span className="eyebrow">Transparencia y protección de datos</span><h1>Políticas de<br/><em>privacidad.</em></h1><p>Última actualización: 22 de diciembre de 2026</p></div>
    <div className="legal-content">
@@ -25,6 +25,6 @@ export default function PrivacyPage() {
     <Link className="text-link" href="/">Volver a SOLVIBEL ↗</Link>
    </div>
   </section>
-  <footer className="footer"><Link className="wordmark" href="/">SOLVIBEL</Link><span>© {new Date().getFullYear()} · SOLVIBEL</span><Link href="/nosotros">Nosotros</Link><Link href="/">Volver al inicio</Link></footer>
+  <footer className="footer"><Link className="wordmark" href="/"><img className="brand-logo-image" src="/solvibel-logo.svg" alt="SOLVIBEL"/></Link><span>© {new Date().getFullYear()} · SOLVIBEL</span><Link href="/nosotros">Nosotros</Link><Link href="/">Volver al inicio</Link></footer>
  </main>;
 }
