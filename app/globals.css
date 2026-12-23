@@ -189,3 +189,13 @@ html.bag-cursor-enabled,html.bag-cursor-enabled body,html.bag-cursor-enabled a,h
 @keyframes cart-modal-in{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:760px){.cart-layout{grid-template-columns:1fr}.cart-summary{position:static}.cart-choice{min-height:72px}.cart-choice:after{display:none}.cart-modal-backdrop{align-items:end;padding:10px}.cart-modal{width:100%;max-height:88vh;padding:26px 20px calc(20px + env(safe-area-inset-bottom));border-radius:10px 10px 0 0}.cart-modal-actions{display:grid;grid-template-columns:1fr 1fr}.cart-modal-actions button{min-height:48px}.collaborator-fields{grid-template-columns:1fr 1fr}.collaborator-fields label:first-child{grid-column:1/-1}.collaborator-add{grid-column:1/-1;width:100%}.cart-modal h2{font-size:35px}}
 @media(prefers-reduced-motion:reduce){.cart-modal-backdrop,.cart-modal,.cart-choice{animation:none;transition:none}}
+
+/* Bolsa compacta con icono de morral */
+.bag-link{display:inline-flex;align-items:center;gap:7px;color:var(--wine-deep);font-size:11px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;transition:color .2s}
+.bag-link:hover{color:var(--accent)}
+.bag-link svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.footer{min-height:210px;padding:48px clamp(24px,8vw,120px);display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;align-items:start;gap:28px}
+.footer .wordmark{font-size:34px}
+.footer>span{align-self:end;line-height:1.8}
+.footer>a:not(.wordmark){padding-top:8px;line-height:1.8}
+@media(max-width:760px){.footer{min-height:0;grid-template-columns:1fr 1fr;gap:20px;padding:36px 24px;text-align:left}.footer .wordmark{grid-column:1/-1}.footer>span{align-self:auto}.footer>a:not(.wordmark){padding-top:0}}
