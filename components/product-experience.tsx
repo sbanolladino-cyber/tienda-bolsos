@@ -6,7 +6,7 @@ type Variant={id:string;color_name:string;color_hex:string|null;stock:number;act
 type Product={id:string;name:string;slug:string;price:number;image:string};
 const colorFallback:Record<string,string>={azul:"#2463a6","azul rey":"#174ea6",vinotinto:"#641b32",vino:"#641b32",verde:"#25834a",amarillo:"#f2c230",rojo:"#c83232",negro:"#171717",blanco:"#ffffff",beige:"#d8c2a5",arena:"#d8c2a5",cafe:"#70452d",marron:"#70452d",rosado:"#e98aa8",rosa:"#e98aa8",gris:"#929292",morado:"#7950a1",lila:"#b7a0d5"};
 function swatch(v:Variant){if(v.color_hex)return v.color_hex;const key=v.color_name.toLowerCase().trim();return colorFallback[key]||"#b9aaa0";}
-export default function ProductExperience({product,images,variants}:{product:Product;images:ImageItem[];variants:Variant[]}){
+export default function ProductExperience({product,images,variants,reference,description,material,dimensions}:{product:Product;images:ImageItem[];variants:Variant[];reference:string|null;description:string|null;material:string|null;dimensions:string|null}){
  const [activeImage,setActiveImage]=useState(0);const [zoom,setZoom]=useState(false);const [selected,setSelected]=useState<Variant|null>(variants.find(v=>v.stock>0)??null);
  const current=images[activeImage];
  return <section className="product-experience">
@@ -21,6 +21,9 @@ export default function ProductExperience({product,images,variants}:{product:Pro
    <span className="eyebrow">Selección SOLVIBEL</span>
    <h1>{product.name}</h1>
    <strong className="detail-price">{new Intl.NumberFormat("es-CO",{style:"currency",currency:"COP",maximumFractionDigits:0}).format(product.price)}</strong>
+   {reference&&<small className="product-reference">REFERENCIA {reference}</small>}
+   <p>{description||"Una pieza seleccionada para acompañar tu estilo."}</p>
+   {material&&<p><b>Material:</b> {material}</p>}{dimensions&&<p><b>Medidas:</b> {dimensions}</p>}
    {variants.length>0&&<div className="color-selector">
     <div className="color-selector-heading"><b>Elige tu color</b><span>{selected?selected.color_name:"Selecciona una opción"}</span></div>
     <div className="color-swatches">{variants.map(v=><button key={v.id} type="button" className={"color-swatch"+(selected?.id===v.id?" selected":"")} style={{"--swatch":swatch(v)} as React.CSSProperties} onClick={()=>setSelected(v)} disabled={v.stock<=0} aria-label={v.color_name+" · "+(v.stock>0?v.stock+" disponibles":"Agotado")} title={v.color_name}><i/></button>)}</div>
