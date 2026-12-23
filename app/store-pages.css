@@ -66,3 +66,76 @@
 @media(max-width:1050px){.about-impact{grid-template-columns:repeat(2,1fr)}.impact-intro{padding:10px 15px}.impact-card{min-height:330px}}
 @media(max-width:650px){.about-hero{gap:35px}.about-art{min-height:340px}.about-art-inner{min-height:300px}.about-orbit{width:360px;height:130px}.about-orbit-two{width:320px}.about-art-stamp{width:72px;height:72px;font-size:7px;right:12px;top:12px}.about-impact{grid-template-columns:1fr;padding:55px 22px;gap:12px}.impact-intro{padding:0 0 18px}.impact-card{min-height:310px;padding:25px}.impact-number{font-size:100px}.impact-word{font-size:68px}.about-journey{grid-template-columns:1fr;gap:18px;padding:60px 24px}}
 @media(prefers-reduced-motion:reduce){.about-page *,.about-page *:before,.about-page *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+
+/* Carrito SOLVIBEL: composición vertical, limpia y equilibrada */
+.cart-layout{
+  width:min(100%,1120px);
+  margin:0 auto;
+  grid-template-columns:minmax(0,1fr);
+  gap:34px;
+  padding:58px clamp(22px,6vw,76px) 100px;
+}
+.cart-items{min-width:0}
+.cart-heading{padding:0 0 22px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.cart-heading h2{font-size:clamp(42px,5vw,54px)}
+.cart-item{
+  grid-template-columns:124px minmax(0,1fr) auto;
+  gap:24px;
+  padding:24px 0;
+  border-top:0;
+  border-bottom:1px solid var(--line);
+}
+.cart-thumb{width:124px;height:142px}
+.cart-item-info{min-width:0}
+.cart-line-total{align-self:start;padding-top:5px;font-size:13px}
+.cart-summary.cart-actions-panel{
+  position:static;
+  width:100%;
+  max-width:820px;
+  justify-self:center;
+  padding:clamp(24px,4vw,38px);
+  border:1px solid #e9e1d9;
+  box-shadow:0 18px 55px #3b0d1d0b;
+}
+.cart-actions-panel>div{display:block;padding:0;border:0}
+.cart-actions-panel>.cart-total-row{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:17px 0;
+  margin-top:20px;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+}
+.cart-action-stack{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin:22px 0;
+}
+.cart-choice{
+  min-height:112px;
+  grid-template-columns:28px minmax(0,1fr) 16px;
+  gap:10px;
+  padding:16px 13px;
+}
+.cart-choice b{font-size:20px}
+.cart-choice small{font-size:8px;line-height:1.6}
+.cart-summary-note{max-width:620px}
+.cart-actions-panel>.text-link{display:inline-block;margin-top:12px}
+@media(max-width:760px){
+  .cart-layout{grid-template-columns:minmax(0,1fr);gap:25px;padding:38px 20px 70px}
+  .cart-summary.cart-actions-panel{max-width:none;padding:23px 19px}
+  .cart-action-stack{grid-template-columns:1fr;gap:9px}
+  .cart-choice{min-height:76px;grid-template-columns:30px minmax(0,1fr) 18px;padding:13px 14px}
+  .cart-choice b{font-size:21px}
+}
+@media(max-width:520px){
+  .cart-item{grid-template-columns:88px minmax(0,1fr);gap:13px;padding:18px 0}
+  .cart-thumb{width:88px;height:108px}
+  .cart-item-info h3{font-size:20px}
+  .cart-line-total{grid-column:2;justify-self:start;padding:0;margin-top:-4px}
+  .cart-quantity{flex-wrap:wrap}
+}
