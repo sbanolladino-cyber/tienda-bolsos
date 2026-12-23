@@ -199,3 +199,12 @@ html.bag-cursor-enabled,html.bag-cursor-enabled body,html.bag-cursor-enabled a,h
 .footer>span{align-self:end;line-height:1.8}
 .footer>a:not(.wordmark){padding-top:8px;line-height:1.8}
 @media(max-width:760px){.footer{min-height:0;grid-template-columns:1fr 1fr;gap:20px;padding:36px 24px;text-align:left}.footer .wordmark{grid-column:1/-1}.footer>span{align-self:auto}.footer>a:not(.wordmark){padding-top:0}}
+
+/* SOLVIBEL emblem logo and full rotation interaction */
+.wordmark{display:inline-flex;align-items:center;justify-content:center;line-height:0}
+.brand-logo-image{display:block;width:76px;height:76px;object-fit:contain;transform-origin:center;transition:transform .85s cubic-bezier(.2,.75,.25,1),filter .3s ease}
+.wordmark:hover .brand-logo-image,.wordmark:focus-visible .brand-logo-image{transform:rotate(360deg);filter:drop-shadow(0 3px 5px #4d171e24)}
+.hero-stamp-logo{width:58px;height:58px;object-fit:contain;display:block;margin:0 auto}
+.about-art-logo{width:100px;height:100px;object-fit:contain;display:block;margin:0 auto}
+@media(max-width:760px){.brand-logo-image{width:62px;height:62px}.hero-stamp-logo{width:48px;height:48px}}
+@media(prefers-reduced-motion:reduce){.brand-logo-image{transition:none}.wordmark:hover .brand-logo-image,.wordmark:focus-visible .brand-logo-image{transform:none}}
