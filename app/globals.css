@@ -133,3 +133,59 @@ html.bag-cursor-enabled,html.bag-cursor-enabled body,html.bag-cursor-enabled a,h
 @media(max-width:800px){.product-experience{grid-template-columns:1fr;gap:18px;padding:25px 20px 55px}.product-experience .detail-info{position:static;padding:8px 0}.detail-main-image{aspect-ratio:4/4.6}}
 @media(max-width:600px){.variant-admin-row{grid-template-columns:18px 1fr 1fr 65px;gap:6px}.variant-admin-row .table-action{grid-column:2/-1;justify-self:start}.variant-add-form{grid-template-columns:1fr 1fr}.variant-add-form .cta{grid-column:1/-1}.color-swatches{gap:12px}.color-swatch{width:36px;height:36px}}
 @media(prefers-reduced-motion:reduce){.detail-main-image img,.detail-thumbnails button,.color-swatch{transition:none}}
+
+/* SOLVIBEL · herramientas de pedido en carrito */
+.cart-actions-panel{align-self:start}
+.cart-total-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:11px;color:var(--muted)}
+.cart-total-row strong{font-size:14px;color:var(--wine-deep)}
+.cart-action-stack{display:grid;gap:12px;margin:22px 0}
+.cart-choice{position:relative;display:grid;grid-template-columns:34px 1fr 22px;align-items:center;gap:13px;width:100%;min-height:78px;padding:15px 17px;text-align:left;background:#fff;border:1px solid var(--line);color:var(--wine-deep);cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s,background .25s}
+.cart-choice:hover{transform:translateY(-3px);border-color:var(--sand);box-shadow:0 12px 28px #3b0d1d10}
+.cart-choice:after{content:attr(data-tip);position:absolute;left:0;right:0;bottom:calc(100% + 9px);padding:11px 14px;background:var(--wine-deep);color:var(--ivory);font-size:10px;line-height:1.6;font-weight:400;letter-spacing:.01em;box-shadow:0 8px 24px #3b0d1d22;opacity:0;visibility:hidden;transform:translateY(5px);transition:all .2s;z-index:4;pointer-events:none}
+.cart-choice:hover:after,.cart-choice:focus-visible:after{opacity:1;visibility:visible;transform:translateY(0)}
+.cart-choice-primary{background:var(--wine-deep);border-color:var(--wine-deep);color:var(--ivory)}
+.cart-choice-primary:hover{background:var(--wine);border-color:var(--wine)}
+.cart-choice-number{font:600 20px 'Cormorant Garamond',serif;color:var(--accent)}
+.cart-choice-primary .cart-choice-number{color:var(--sand)}
+.cart-choice b,.cart-choice small{display:block}
+.cart-choice b{font:600 21px 'Cormorant Garamond',serif}
+.cart-choice small{font-size:9px;letter-spacing:.08em;text-transform:uppercase;opacity:.68;margin-top:3px}
+.cart-choice i{font-style:normal;font-size:18px;text-align:right}
+.cart-choice:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+.cart-summary-note{font-size:10px;line-height:1.7;color:var(--muted)}
+.cart-modal-backdrop{position:fixed;inset:0;z-index:10000;background:#1b0b12a8;display:grid;place-items:center;padding:20px;backdrop-filter:blur(5px);animation:cart-fade-in .2s ease}
+.cart-modal{position:relative;width:min(100%,500px);max-height:min(88vh,820px);overflow:auto;background:var(--ivory);padding:clamp(25px,4vw,42px);box-shadow:0 25px 90px #16070d55;animation:cart-modal-in .28s cubic-bezier(.2,.8,.2,1)}
+.cart-modal h2{font:600 clamp(32px,4vw,43px)/1 'Cormorant Garamond',serif;color:var(--wine-deep);margin:14px 30px 14px 0}
+.cart-modal>p{font-size:12px;line-height:1.85;color:var(--muted)}
+.cart-modal-close{position:absolute;right:17px;top:15px;border:0;background:transparent;color:var(--wine);font-size:26px;cursor:pointer}
+.cart-modal-actions{display:flex;gap:10px;margin-top:24px}
+.cart-modal-actions button{flex:1;min-height:45px;padding:12px 15px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
+.cart-modal-confirm{background:var(--wine);color:white;border:1px solid var(--wine);transition:background .2s}
+.cart-modal-confirm:hover{background:var(--wine-deep)}
+.cart-modal-cancel{background:transparent;color:var(--wine-deep);border:1px solid var(--line)}
+.collaborator-modal{width:min(100%,690px)}
+.collaborator-intro{max-width:560px}
+.collaborator-fields{display:grid;grid-template-columns:1.4fr 1fr .55fr;gap:10px;align-items:end;margin:22px 0;padding:16px;background:white;border:1px solid var(--line)}
+.collaborator-fields label{display:flex;flex-direction:column;gap:7px;color:var(--muted);font-size:10px}
+.collaborator-fields select,.collaborator-fields input{width:100%;min-width:0;padding:11px 9px;border:1px solid var(--line);background:var(--ivory);color:var(--wine-deep);font:11px 'DM Sans',sans-serif}
+.collaborator-add{grid-column:1/-1;justify-self:start;padding:11px 15px;background:var(--ivory);border:1px solid var(--sand);color:var(--wine);font-size:10px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.collaborator-list{border-top:1px solid var(--line);margin-top:15px}
+.collaborator-list-head{display:flex;justify-content:space-between;padding:13px 0;color:var(--wine-deep);font-size:11px}
+.collaborator-list-head span{color:var(--muted);font-size:10px}
+.collaborator-line{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:12px 0;border-top:1px solid var(--line)}
+.collaborator-line div{display:grid;gap:4px}
+.collaborator-line small{font-size:9px;letter-spacing:.12em;color:var(--accent)}
+.collaborator-line b{font:600 18px 'Cormorant Garamond',serif;color:var(--wine-deep)}
+.collaborator-line span{font-size:10px;color:var(--muted)}
+.collaborator-line button{width:30px;height:30px;border:1px solid var(--line);background:white;color:var(--wine);font-size:19px;cursor:pointer}
+.collaborator-actions{position:sticky;bottom:-1px;background:var(--ivory);padding-top:12px}
+.variant-bulk-form{display:grid;gap:9px;padding:15px;background:#fff;border:1px solid var(--line);margin-top:18px}
+.variant-bulk-form label{font:600 17px 'Cormorant Garamond',serif;color:var(--wine-deep)}
+.variant-bulk-form textarea{width:100%;resize:vertical;padding:12px;border:1px solid var(--line);background:var(--ivory);color:var(--ink);font:12px/1.8 'DM Sans',sans-serif}
+.variant-bulk-form small{font-size:10px;line-height:1.6;color:var(--muted)}
+.variant-bulk-form .cta{justify-self:start;margin:5px 0 0;border:0;cursor:pointer}
+.form-success{font-size:11px;color:#28613a}
+@keyframes cart-fade-in{from{opacity:0}to{opacity:1}}
+@keyframes cart-modal-in{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:760px){.cart-layout{grid-template-columns:1fr}.cart-summary{position:static}.cart-choice{min-height:72px}.cart-choice:after{display:none}.cart-modal-backdrop{align-items:end;padding:10px}.cart-modal{width:100%;max-height:88vh;padding:26px 20px calc(20px + env(safe-area-inset-bottom));border-radius:10px 10px 0 0}.cart-modal-actions{display:grid;grid-template-columns:1fr 1fr}.cart-modal-actions button{min-height:48px}.collaborator-fields{grid-template-columns:1fr 1fr}.collaborator-fields label:first-child{grid-column:1/-1}.collaborator-add{grid-column:1/-1;width:100%}.cart-modal h2{font-size:35px}}
+@media(prefers-reduced-motion:reduce){.cart-modal-backdrop,.cart-modal,.cart-choice{animation:none;transition:none}}
