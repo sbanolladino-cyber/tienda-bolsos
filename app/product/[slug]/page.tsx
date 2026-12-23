@@ -42,7 +42,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <header className="header">
         <Link className="wordmark" href="/">SOLVIBEL</Link>
         <nav className="nav"><Link href="/#coleccion">Colección</Link><Link href="/#categorias">Categorías</Link><Link href="/nosotros">Nosotros</Link></nav>
-        <div className="actions"><Link href="/carrito">Bolsa</Link></div>
+        <div className="actions"><Link className="bag-link" href="/carrito" aria-label="Abrir bolsa de compras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l1 12h-15l1-12Z"/><path d="M9 9V6.7a3 3 0 0 1 6 0V9"/></svg><span>Bolsa</span></Link></div>
       </header>
       <div className="breadcrumbs"><Link href="/">Inicio</Link> / Colección / {product.name}</div>
       <ProductExperience
