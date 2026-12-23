@@ -26,7 +26,7 @@ export default function ProductExperience({product,images,variants,reference,des
    {material&&<p><b>Material:</b> {material}</p>}{dimensions&&<p><b>Medidas:</b> {dimensions}</p>}
    {variants.length>0&&<div className="color-selector">
     <div className="color-selector-heading"><b>Elige tu color</b><span>{selected?selected.color_name:"Selecciona una opción"}</span></div>
-    <div className="color-swatches">{variants.map(v=><button key={v.id} type="button" className={"color-swatch"+(selected?.id===v.id?" selected":"")} style={{"--swatch":swatch(v)} as React.CSSProperties} onClick={()=>setSelected(v)} disabled={v.stock<=0} aria-label={v.color_name+" · "+(v.stock>0?v.stock+" disponibles":"Agotado")} title={v.color_name}><i/></button>)}</div>
+    <div className="color-swatches">{variants.map(v=><button key={v.id} type="button" className={"color-swatch"+(selected?.id===v.id?" selected":"")}  onClick={()=>setSelected(v)} disabled={v.stock<=0} aria-label={v.color_name+" · "+(v.stock>0?v.stock+" disponibles":"Agotado")} title={v.color_name}><i style={{background:swatch(v)}}/></button>)}</div>
     {selected?<p className="selected-color-note"><span className="selected-color-dot" style={{background:swatch(selected)}}/> {selected.color_name} · {selected.stock} disponibles</p>:<p className="selected-color-note">Selecciona un color para consultar su disponibilidad.</p>}
     <div className="color-availability">{variants.filter(v=>v.stock>0).length} {variants.filter(v=>v.stock>0).length===1?"color disponible":"colores disponibles"}</div>
    </div>}
