@@ -147,7 +147,7 @@ export default function AdminDashboard({ email, fullName }: { email: string; ful
   return (
     <main className="admin-shell">
       <aside className="admin-side">
-        <a className="wordmark" href="/">SOLVIBEL</a>
+        <a className="wordmark" href="/"><img className="brand-logo-image" src="/solvibel-logo.svg" alt="SOLVIBEL"/></a>
         <span className="admin-caption">PANEL DE CONTROL</span>
         <nav>
           <a className="active" href="/admin">Resumen</a>
