@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
-import AddToCart from "@/components/add-to-cart";
+import ProductExperience from "@/components/product-experience";
 
 type ProductImage = { id: string; image_url: string; alt_text: string | null; sort_order: number };
 type ProductVariant = { id: string; color_name: string; color_hex: string | null; stock: number; active: boolean };
@@ -45,35 +45,15 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <div className="actions"><Link href="/carrito">Bolsa</Link></div>
       </header>
       <div className="breadcrumbs"><Link href="/">Inicio</Link> / Colección / {product.name}</div>
-      <section className="product-detail">
-        <div className="detail-gallery">
-          {images.length > 0
-            ? images.map((img) => <img key={img.id} src={img.image_url} alt={img.alt_text || product.name} />)
-            : <div className="image-placeholder large">SOLVIBEL</div>}
-        </div>
-        <div className="detail-info">
-          <span className="eyebrow">Selección SOLVIBEL</span>
-          <h1>{product.name}</h1>
-          {product.reference && <small>REFERENCIA {product.reference}</small>}
-          <strong className="detail-price">{new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(Number(product.price))}</strong>
-          <p>{product.description || "Una pieza seleccionada para acompañar tu estilo."}</p>
-          {product.material && <p><b>Material:</b> {product.material}</p>}
-          {product.dimensions && <p><b>Medidas:</b> {product.dimensions}</p>}
-          <div className="variant-list">
-            <b>Colores disponibles</b>
-            {variants.filter((variant) => variant.stock > 0).map((variant) => (
-              <span key={variant.id} className="variant-chip">
-                {variant.color_hex && <i style={{ background: variant.color_hex }} />}
-                {variant.color_name} · {variant.stock} disponibles
-              </span>
-            ))}
-            {variants.every((variant) => variant.stock <= 0) && <span className="variant-chip">Consulta disponibilidad</span>}
-          </div>
-          <p className="availability-note">La disponibilidad y el pedido se confirman personalmente antes de finalizar la compra.</p>
-          <AddToCart product={{ id: product.id, name: product.name, slug: product.slug, price: Number(product.price), image: images[0]?.image_url || "" }} />
-          <Link className="text-link" href="/#coleccion">Volver a la colección ↗</Link>
-        </div>
-      </section>
+      <ProductExperience
+        product={{ id: product.id, name: product.name, slug: product.slug, price: Number(product.price), image: images[0]?.image_url || "" }}
+        images={images}
+        variants={variants}
+        reference={product.reference}
+        description={product.description}
+        material={product.material}
+        dimensions={product.dimensions}
+      />
       <footer className="footer"><Link className="wordmark" href="/">SOLVIBEL</Link><span>© {new Date().getFullYear()} · SOLVIBEL</span><Link href="/politicas-de-privacidad">Políticas de privacidad</Link><Link href="/nosotros">Nosotros</Link></footer>
     </main>
   );
