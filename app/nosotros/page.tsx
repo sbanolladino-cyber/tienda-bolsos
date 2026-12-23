@@ -5,7 +5,7 @@ export const metadata = { title: "Nosotros | SOLVIBEL", description: "Conoce SOL
 export default function AboutPage() {
   return <main className="site about-page">
     <div className="topbar">SOLVIBEL · Una selección especial de bolsos y accesorios</div>
-    <header className="header"><Link className="wordmark" href="/">SOLVIBEL</Link><nav className="nav"><Link href="/">Inicio</Link><Link href="/#categorias">Categorías</Link><Link href="/colecciones">Calendario</Link><Link href="/nosotros">Nosotros</Link></nav><div className="actions"><Link className="bag-link" href="/carrito" aria-label="Abrir bolsa de compras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l1 12h-15l1-12Z"/><path d="M9 9V6.7a3 3 0 0 1 6 0V9"/></svg><span>Bolsa</span></Link></div></header>
+    <header className="header"><Link className="wordmark" href="/"><img className="brand-logo-image" src="/solvibel-logo.svg" alt="SOLVIBEL"/></Link><nav className="nav"><Link href="/">Inicio</Link><Link href="/#categorias">Categorías</Link><Link href="/colecciones">Calendario</Link><Link href="/nosotros">Nosotros</Link></nav><div className="actions"><Link className="bag-link" href="/carrito" aria-label="Abrir bolsa de compras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l1 12h-15l1-12Z"/><path d="M9 9V6.7a3 3 0 0 1 6 0V9"/></svg><span>Bolsa</span></Link></div></header>
     <div className="breadcrumbs"><Link href="/">Inicio</Link> / Nosotros</div>
     <section className="about-hero">
       <div className="about-copy">
@@ -18,7 +18,7 @@ export default function AboutPage() {
         <p>Gracias por permitirnos ser parte de tu día a día. En SOLVIBEL seguimos construyendo una tienda cercana, transparente y en constante evolución.</p>
         <Link className="cta" href="/#coleccion">Descubrir la colección ↗</Link>
       </div>
-      <div className="about-art"><div className="about-orbit about-orbit-one"/><div className="about-orbit about-orbit-two"/><div className="about-art-inner"><span>SOLVIBEL</span><i>Estilo que te acompaña.</i><small>SELECCIÓN MULTIMARCA · BAGS & ACCESSORIES</small></div><span className="about-art-stamp">HECHO PARA<br/>ACOMPAÑARTE</span></div>
+      <div className="about-art"><div className="about-orbit about-orbit-one"/><div className="about-orbit about-orbit-two"/><div className="about-art-inner"><img className="about-art-logo" src="/solvibel-logo.svg" alt="SOLVIBEL"/><i>Estilo que te acompaña.</i><small>SELECCIÓN MULTIMARCA · BAGS & ACCESSORIES</small></div><span className="about-art-stamp">HECHO PARA<br/>ACOMPAÑARTE</span></div>
     </section>
 
     <section className="about-impact" aria-label="SOLVIBEL en cifras y compromisos">
@@ -33,6 +33,6 @@ export default function AboutPage() {
       <div className="journey-copy"><p>Hoy llegamos a los destinos que tenemos habilitados en nuestra tienda. Queremos ampliar esa cobertura poco a poco y acercar SOLVIBEL a nuevos lugares.</p><Link className="text-link" href="/#destinos">Conoce nuestra cobertura ↗</Link></div>
     </section>
     <section className="about-bottom"><span className="eyebrow">SOLVIBEL · COLOMBIA</span><h2>Tu próximo favorito<br/><em>te está esperando.</em></h2><Link className="text-link" href="/#coleccion">Explorar bolsos ↗</Link></section>
-    <footer className="footer"><Link className="wordmark" href="/">SOLVIBEL</Link><span>© {new Date().getFullYear()} · SOLVIBEL</span><Link href="/politicas-de-privacidad">Políticas de privacidad</Link><Link href="/">Volver al inicio</Link></footer>
+    <footer className="footer"><Link className="wordmark" href="/"><img className="brand-logo-image" src="/solvibel-logo.svg" alt="SOLVIBEL"/></Link><span>© {new Date().getFullYear()} · SOLVIBEL</span><Link href="/politicas-de-privacidad">Políticas de privacidad</Link><Link href="/">Volver al inicio</Link></footer>
   </main>;
 }
