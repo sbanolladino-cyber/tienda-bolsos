@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import HomepageEditor from "./homepage-editor";
 import CollectionsManager from "./collections-manager";
+import VariantManager from "./variant-manager";
 
 type Product = {
   id: string;
@@ -27,6 +28,9 @@ export default function AdminDashboard({ email, fullName }: { email: string; ful
   const [categoryId, setCategoryId] = useState("");
   const [price, setPrice] = useState("");
   const [stock, setStock] = useState("0");
+  const [colorName, setColorName] = useState("Único");
+  const [colorHex, setColorHex] = useState("#641b32");
+  const [manageProduct, setManageProduct] = useState<Product | null>(null);
   const [description, setDescription] = useState("");
   const [image, setImage] = useState<File | null>(null);
   const [saving, setSaving] = useState(false);
@@ -78,7 +82,8 @@ export default function AdminDashboard({ email, fullName }: { email: string; ful
 
     const { error: variantError } = await supabase.from("product_variants").insert({
       product_id: data.id,
-      color_name: "Único",
+      color_name: colorName.trim() || "Único",
+      color_hex: colorHex,
       stock: Number(stock),
     });
     if (variantError) setError("El producto se guardó, pero no se pudo guardar el inventario: " + variantError.message);
@@ -112,6 +117,8 @@ export default function AdminDashboard({ email, fullName }: { email: string; ful
     setCategoryId("");
     setPrice("");
     setStock("0");
+    setColorName("Único");
+    setColorHex("#641b32");
     setDescription("");
     setImage(null);
     setShow(false);
@@ -179,6 +186,8 @@ export default function AdminDashboard({ email, fullName }: { email: string; ful
                 </select>
               </label>
               <label>Precio (COP)<input type="number" min="0" required value={price} onChange={(e) => setPrice(e.target.value)} /></label>
+              <label>Color inicial<input required value={colorName} onChange={(e) => setColorName(e.target.value)} placeholder="Ej. Azul, Vinotinto, Verde" /></label>
+              <label>Color visual<input type="color" value={colorHex} onChange={(e) => setColorHex(e.target.value)} /></label>
               <label>Existencias iniciales<input type="number" min="0" required value={stock} onChange={(e) => setStock(e.target.value)} /></label>
               <label className="wide">Descripción<textarea value={description} onChange={(e) => setDescription(e.target.value)} /></label>
               <label className="wide">Fotografía principal (máximo 5 MB)<input type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => setImage(e.target.files?.[0] ?? null)} /></label>
@@ -199,12 +208,13 @@ export default function AdminDashboard({ email, fullName }: { email: string; ful
                     <td>{new Intl.NumberFormat("es-CO", { style: "currency", currency: "COP", maximumFractionDigits: 0 }).format(product.price)}</td>
                     <td>{product.stock}</td>
                     <td><span className={product.published ? "status-live" : "status-draft"}>{product.published ? "Publicado" : "Borrador"}</span></td>
-                    <td><button className="table-action" onClick={() => toggle(product)}>{product.published ? "Ocultar" : "Publicar"}</button><button className="table-action danger" onClick={() => remove(product.id)}>Eliminar</button></td>
+                    <td><button className="table-action" onClick={() => setManageProduct(manageProduct?.id === product.id ? null : product)}>Colores</button><button className="table-action" onClick={() => toggle(product)}>{product.published ? "Ocultar" : "Publicar"}</button><button className="table-action danger" onClick={() => remove(product.id)}>Eliminar</button></td>
                   </tr>
                 ))}</tbody>
               </table>
             </div>
           )}
+          {manageProduct && <VariantManager productId={manageProduct.id} productName={manageProduct.name} />}
         </section>
         <HomepageEditor />
         <CollectionsManager />
