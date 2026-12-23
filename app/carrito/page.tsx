@@ -4,8 +4,19 @@ import CartView from "@/components/cart-view";
 export const metadata={title:"Tu bolsa | SOLVIBEL",description:"Revisa los bolsos que seleccionaste en SOLVIBEL."};
 export default async function CartPage(){
  let whatsapp="+573216522200";
+ let catalog:{id:string;name:string;slug:string;reference:string|null;price:number;variants:{id:string;color_name:string;color_hex:string|null;stock:number}[]}[]=[];
  if(process.env.NEXT_PUBLIC_SUPABASE_URL&&process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY){
-  try{const supabase=await createClient();const {data}=await supabase.from("store_settings").select("whatsapp_number").eq("id",1).maybeSingle();whatsapp=data?.whatsapp_number?.trim()||"+573216522200";}catch{}
+  try{
+   const supabase=await createClient();
+   const [{data:settings},{data:products}]=await Promise.all([
+    supabase.from("store_settings").select("whatsapp_number").eq("id",1).maybeSingle(),
+    supabase.from("products").select("id,name,slug,reference,price").eq("published",true).order("name")
+   ]);
+   whatsapp=settings?.whatsapp_number?.trim()||"+573216522200";
+   const ids=(products??[]).map(p=>p.id);
+   const {data:variants}=ids.length?await supabase.from("product_variants").select("id,product_id,color_name,color_hex,stock").eq("active",true).gt("stock",0).in("product_id",ids):{data:[]};
+   catalog=(products??[]).map(p=>({...p,price:Number(p.price),variants:(variants??[]).filter(v=>v.product_id===p.id)}));
+  }catch{}
  }
- return <main className="site"><div className="topbar">SOLVIBEL · Tu selección, a un paso</div><header className="header"><Link className="wordmark" href="/">SOLVIBEL</Link><nav className="nav"><Link href="/">Inicio</Link><Link href="/#categorias">Categorías</Link><Link href="/colecciones">Calendario</Link><Link href="/nosotros">Nosotros</Link></nav><div className="actions"><Link href="/carrito">Bolsa</Link></div></header><div className="breadcrumbs"><Link href="/">Inicio</Link> / Tu bolsa</div><CartView whatsapp={whatsapp}/><footer className="footer"><Link className="wordmark" href="/">SOLVIBEL</Link><span>© {new Date().getFullYear()} · SOLVIBEL</span><Link href="/politicas-de-privacidad">Políticas de privacidad</Link><Link href="/">Volver al inicio</Link></footer></main>;
+ return <main className="site"><div className="topbar">SOLVIBEL · Tu selección, a un paso</div><header className="header"><Link className="wordmark" href="/">SOLVIBEL</Link><nav className="nav"><Link href="/">Inicio</Link><Link href="/#categorias">Categorías</Link><Link href="/colecciones">Calendario</Link><Link href="/nosotros">Nosotros</Link></nav><div className="actions"><Link href="/carrito">Bolsa</Link></div></header><div className="breadcrumbs"><Link href="/">Inicio</Link> / Tu bolsa</div><CartView whatsapp={whatsapp} catalog={catalog}/><footer className="footer"><Link className="wordmark" href="/">SOLVIBEL</Link><span>© {new Date().getFullYear()} · SOLVIBEL</span><Link href="/politicas-de-privacidad">Políticas de privacidad</Link><Link href="/">Volver al inicio</Link></footer></main>;
 }
