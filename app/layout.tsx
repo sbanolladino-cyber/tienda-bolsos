@@ -41,7 +41,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   }
   return (
     <html lang="es">
-      <body>{children}<PurchasingTools enabled={purchasingEnabled && !preview} preview={preview}/><BagCursor /></body>
+      <body>{preview && <a href="/admin/vista-previa/salir" style={{position:"fixed",top:14,right:14,zIndex:9999,display:"inline-flex",alignItems:"center",gap:8,padding:"11px 16px",borderRadius:999,background:"#481d31",color:"#fff",fontSize:12,fontWeight:700,textDecoration:"none",boxShadow:"0 5px 22px #24101835"}}>← Salir de vista previa</a>}{children}<PurchasingTools enabled={purchasingEnabled && !preview} preview={preview}/><BagCursor /></body>
     </html>
   );
 }
