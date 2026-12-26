@@ -3,18 +3,24 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 
 const links = [
-  { label: "Colección", href: "/#coleccion" },
-  { label: "Categorías", href: "/#categorias" },
-  { label: "Nosotros", href: "/nosotros" },
-  { label: "Calendario", href: "/colecciones" },
-  { label: "Dónde llegamos", href: "/#destinos" },
+  { label: "Mujer", href: "/categoria/mujer", note: "Bolsos y accesorios" },
+  { label: "Hombre", href: "/categoria/hombre", note: "Diseño y funcionalidad" },
+  { label: "Niños y niñas", href: "/categoria/ninos", note: "Pequeños grandes estilos" },
+  { label: "Nosotros", href: "/nosotros", note: "Conoce SOLVIBEL" },
+  { label: "Calendario", href: "/colecciones", note: "Lanzamientos y colecciones" },
+  { label: "Dónde llegamos", href: "/#destinos", note: "Nuestra cobertura" },
 ];
 
 export default function SiteHeader() {
   const [open, setOpen] = useState(false);
+  const [desktopOpen, setDesktopOpen] = useState(false);
+
   useEffect(() => {
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") {
+        setOpen(false);
+        setDesktopOpen(false);
+      }
     };
     window.addEventListener("keydown", closeOnEscape);
     document.body.style.overflow = open ? "hidden" : "";
@@ -26,18 +32,33 @@ export default function SiteHeader() {
 
   return (
     <header className="header site-header">
-      <Link className="wordmark site-header-logo" href="/" aria-label="SOLVIBEL, inicio">
-        <img className="brand-logo-image" src="/solvibel-logo.webp" alt="SOLVIBEL" />
+      <Link className="wordmark site-header-logo" href="/" aria-label="Volver al inicio de SOLVIBEL">
+        <img className="brand-logo-image site-home-logo" src="/solvibel-logo.webp" alt="SOLVIBEL" />
       </Link>
-      <nav className="nav site-desktop-nav" aria-label="Navegación principal">
-        {links.map((item) => <Link key={item.label} href={item.href}>{item.label}</Link>)}
-      </nav>
-      <div className="actions site-desktop-actions">
-        <Link href="/#coleccion" aria-label="Buscar productos">Buscar</Link>
-        <Link className="bag-link" href="/carrito" aria-label="Abrir bolsa de compras">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l1 12h-15l1-12Z"/><path d="M9 9V6.7a3 3 0 0 1 6 0V9"/></svg><span>Bolsa</span>
+
+      <div className="site-navigation">
+        <div className="site-explore-wrap">
+          <button className={"site-explore-button" + (desktopOpen ? " is-open" : "")}
+            type="button" aria-expanded={desktopOpen} aria-controls="solvibel-explore-menu"
+            onClick={() => setDesktopOpen(value => !value)}>
+            Explorar <span className="site-explore-icon">{desktopOpen ? "−" : "+"}</span>
+          </button>
+          <nav id="solvibel-explore-menu" className={"site-explore-menu" + (desktopOpen ? " is-open" : "")}
+            aria-label="Explorar secciones" aria-hidden={!desktopOpen}>
+            <div className="site-explore-heading"><span>EL UNIVERSO SOLVIBEL</span><small>Encuentra tu próximo favorito.</small></div>
+            {links.map((item, index) => <Link key={item.label} href={item.href} onClick={() => setDesktopOpen(false)}>
+              <span className="site-explore-number">0{index + 1}</span>
+              <span className="site-explore-copy"><b>{item.label}</b><small>{item.note}</small></span>
+              <span className="site-explore-arrow">↗</span>
+            </Link>)}
+          </nav>
+        </div>
+        <Link className="site-bag-button" href="/carrito" aria-label="Abrir bolsa de compras">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l1 12h-15l1-12Z"/><path d="M9 9V6.7a3 3 0 0 1 6 0V9"/></svg>
+          <span>Mi bolsa</span>
         </Link>
       </div>
+
       <button className={"mobile-menu-toggle" + (open ? " is-open" : "")} type="button"
         aria-label={open ? "Cerrar menú" : "Abrir menú"} aria-expanded={open}
         aria-controls="solvibel-mobile-menu" onClick={() => setOpen(value => !value)}>
