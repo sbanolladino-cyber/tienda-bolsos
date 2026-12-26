@@ -453,3 +453,47 @@ h1,h2,h3,p,a,small,strong,span{overflow-wrap:anywhere}
 .site-explore-arrow{color:#8d5362;font-size:14px;text-align:right}
 @media(max-width:760px){.site-navigation{display:none}.site-header{gap:12px}.site-home-logo{max-width:150px}}
 @media(prefers-reduced-motion:reduce){.site-home-logo,.site-explore-menu,.site-explore-menu>a{transition:none}}
+
+
+/* Refinamiento editorial de categorías y selección */
+.category-section{position:relative;isolation:isolate;overflow:hidden;background:#f8f5f0;padding-top:96px;padding-bottom:102px}
+.category-section:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 50% 0%,#e9ddd4 0,transparent 58%);pointer-events:none}
+.category-section .section-head{margin-bottom:46px}
+.category-section .section-head .eyebrow,.products-section .section-head .eyebrow{display:inline-flex;align-items:center;gap:13px;color:#946b70;font-size:9px;letter-spacing:.27em}
+.category-section .section-head .eyebrow:before,.category-section .section-head .eyebrow:after,.products-section .section-head .eyebrow:before,.products-section .section-head .eyebrow:after{content:"";width:27px;height:1px;background:#cbb4a7}
+.category-section .section-head h2,.products-section .section-head h2{margin:14px 0 10px;color:#3b0d1d;font:500 clamp(40px,5vw,58px)/1.02 'Cormorant Garamond',serif;letter-spacing:-.025em}
+.category-section .section-head p,.products-section .section-head p{margin:0;color:#817572;font-size:12px;letter-spacing:.035em;line-height:1.8}
+.categories-interactive{gap:22px}
+.categories-interactive .category{min-height:350px;padding:29px;background-color:#e9e0d8;box-shadow:0 12px 35px #3b0d1d0b;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.categories-interactive .category:before{background:linear-gradient(180deg,#21131900 24%,#21131922 53%,#211319c9 100%);transition:background .4s}
+.categories-interactive .category:after{content:"";position:absolute;inset:12px;border:1px solid #ffffff65;opacity:0;transform:scale(.98);transition:opacity .35s,transform .35s;pointer-events:none}
+.categories-interactive .category:hover{transform:translateY(-7px);box-shadow:0 22px 48px #3b0d1d1b}
+.categories-interactive .category:hover:after{opacity:1;transform:scale(1)}
+.categories-interactive .category span{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font:500 clamp(31px,3vw,39px)/1 'Cormorant Garamond',serif;letter-spacing:.01em}
+.categories-interactive .category span i{display:grid;place-items:center;width:29px;height:29px;border:1px solid #ffffff9c;border-radius:50%;font:normal 14px 'DM Sans',sans-serif;transition:transform .3s,background .3s}
+.categories-interactive .category:hover span i{transform:translate(3px,-3px);background:#ffffff25}
+.categories-interactive .category span small{flex-basis:100%;font:500 8px 'DM Sans',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#f3e9e3}
+.products-section{position:relative;background:#fffdfa;padding-top:98px;padding-bottom:105px}
+.products-section:before{content:"";position:absolute;left:50%;top:0;width:min(760px,80%);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#d9c7bb,transparent)}
+.products-section .section-head{margin-bottom:43px}
+.products-section .product-grid{gap:28px 23px}
+.products-section .product-photo{position:relative;background:#f2ede7;box-shadow:0 8px 25px #3b0d1d08}
+.products-section .product-photo:after{content:"";position:absolute;inset:0;border:1px solid #3b0d1d0a;pointer-events:none}
+.products-section .product-number{background:#faf7f2;color:#80666a;border:1px solid #e8ded5}
+.products-section .quick-view{background:#3b0d1d;color:#fff;letter-spacing:.12em}
+.products-section .product-meta{padding:15px 3px 5px}
+.products-section .product-meta small{font-size:8px;letter-spacing:.18em;color:#9a7c7a}
+.products-section .product-meta h3{font:500 23px/1.2 'Cormorant Garamond',serif;letter-spacing:.01em}
+.products-section .product-meta strong{font:600 11px 'DM Sans',sans-serif;letter-spacing:.04em;color:#641b32}
+.footer-brand{display:inline-flex;align-items:center;cursor:default}
+@media(max-width:760px){
+ .category-section{padding-top:69px;padding-bottom:74px}
+ .category-section .section-head,.products-section .section-head{margin-bottom:30px}
+ .category-section .section-head h2,.products-section .section-head h2{font-size:43px}
+ .categories-interactive{gap:15px}
+ .categories-interactive .category{min-height:290px;padding:23px}
+ .products-section{padding-top:70px;padding-bottom:76px}
+ .products-section .product-grid{gap:20px 13px}
+ .products-section .product-meta h3{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){.categories-interactive .category,.categories-interactive .category:before,.categories-interactive .category:after,.categories-interactive .category span i{transition:none}}
