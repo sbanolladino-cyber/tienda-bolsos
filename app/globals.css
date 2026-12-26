@@ -402,3 +402,27 @@ h1,h2,h3,p,a,small,strong,span{overflow-wrap:anywhere}
 @media(prefers-reduced-motion:reduce){
  .mobile-menu-toggle span,.mobile-menu-backdrop,.mobile-menu-drawer,.mobile-menu-drawer>a{transition:none}
 }
+
+
+/* SOLVIBEL · declaración de transparencia en Nosotros */
+.about-transparency{position:relative;overflow:hidden;padding:clamp(58px,8vw,112px) clamp(22px,9vw,130px);background:linear-gradient(135deg,#3b0d1d 0%,#641b32 68%,#4b1327 100%);color:var(--ivory)}
+.about-transparency:before,.about-transparency:after{content:'';position:absolute;border:1px solid #ffffff18;border-radius:50%;pointer-events:none}
+.about-transparency:before{width:440px;height:440px;right:-170px;top:-220px}.about-transparency:after{width:280px;height:280px;left:-160px;bottom:-170px}
+.transparency-topline{display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative;z-index:1}.transparency-topline .eyebrow{color:var(--sand)}.transparency-star{font-size:30px;color:var(--sand);animation:transparency-turn 18s linear infinite}
+.transparency-pretitle{position:relative;z-index:1;margin:48px 0 10px;color:#e6cfc9;font-size:9px;letter-spacing:.22em;font-weight:700}
+.about-transparency>h2{position:relative;z-index:1;margin:0 0 40px;font:600 clamp(48px,7.5vw,94px)/.92 'Cormorant Garamond',serif;letter-spacing:-.025em;color:var(--ivory)}
+.about-transparency>h2 em{color:var(--sand);font-weight:500}
+.transparency-main{position:relative;z-index:1;display:grid;grid-template-columns:100px minmax(0,1fr);gap:28px;align-items:start;max-width:950px;padding:30px 0;border-top:1px solid #ffffff35;border-bottom:1px solid #ffffff35}
+.transparency-mark{display:grid;place-items:center;width:76px;height:76px;border:1px solid #d8c2a577;border-radius:50%;font:600 38px 'Cormorant Garamond',serif;color:var(--sand)}
+.transparency-main h3{max-width:760px;margin:0 0 16px;font:600 clamp(23px,3vw,34px)/1.15 'Cormorant Garamond',serif;color:#fff}
+.transparency-main p{max-width:790px;margin:0 0 12px;color:#eadde0;font-size:13px;line-height:1.9}.transparency-main p:last-child{margin-bottom:0}
+.transparency-details{position:relative;z-index:1;max-width:950px;margin-top:28px;border-top:1px solid #ffffff35}
+.transparency-details details{border-bottom:1px solid #ffffff35}
+.transparency-details summary{display:grid;grid-template-columns:42px minmax(0,1fr) 25px;gap:12px;align-items:center;padding:19px 4px;list-style:none;cursor:pointer;color:var(--ivory);font:600 22px 'Cormorant Garamond',serif;transition:padding .2s,color .2s}
+.transparency-details summary::-webkit-details-marker{display:none}.transparency-details summary:hover{padding-left:10px;color:var(--sand)}
+.transparency-details summary span{font:600 9px 'DM Sans',sans-serif;letter-spacing:.12em;color:var(--sand)}.transparency-details summary b{font:400 20px 'DM Sans',sans-serif;text-align:center;color:var(--sand);transition:transform .2s}.transparency-details details[open] summary b{transform:rotate(45deg)}
+.transparency-details details>p{max-width:760px;margin:0 35px 22px 58px;color:#e6d8db;font-size:12px;line-height:1.85;animation:transparency-reveal .25s ease}
+.transparency-signoff{position:relative;z-index:1;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:36px;color:var(--sand);font-size:9px;letter-spacing:.15em}.transparency-signoff span:last-child{color:var(--ivory);letter-spacing:.08em}
+@keyframes transparency-turn{to{transform:rotate(360deg)}}@keyframes transparency-reveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:650px){.about-transparency{padding:55px 20px}.transparency-pretitle{margin-top:36px;font-size:8px}.about-transparency>h2{font-size:clamp(47px,13vw,68px);margin-bottom:30px}.transparency-main{grid-template-columns:1fr;gap:17px;padding:24px 0}.transparency-mark{width:58px;height:58px;font-size:30px}.transparency-main p{font-size:12px}.transparency-details summary{grid-template-columns:30px minmax(0,1fr) 20px;gap:8px;font-size:19px;padding:17px 0}.transparency-details details>p{margin:0 10px 19px 38px}.transparency-signoff{font-size:8px;gap:12px}}
+@media(prefers-reduced-motion:reduce){.transparency-star{animation:none}.transparency-details details>p{animation:none}.transparency-details summary b{transition:none}}
