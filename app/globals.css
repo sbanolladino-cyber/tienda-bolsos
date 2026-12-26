@@ -426,3 +426,30 @@ h1,h2,h3,p,a,small,strong,span{overflow-wrap:anywhere}
 @keyframes transparency-turn{to{transform:rotate(360deg)}}@keyframes transparency-reveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:650px){.about-transparency{padding:55px 20px}.transparency-pretitle{margin-top:36px;font-size:8px}.about-transparency>h2{font-size:clamp(47px,13vw,68px);margin-bottom:30px}.transparency-main{grid-template-columns:1fr;gap:17px;padding:24px 0}.transparency-mark{width:58px;height:58px;font-size:30px}.transparency-main p{font-size:12px}.transparency-details summary{grid-template-columns:30px minmax(0,1fr) 20px;gap:8px;font-size:19px;padding:17px 0}.transparency-details details>p{margin:0 10px 19px 38px}.transparency-signoff{font-size:8px;gap:12px}}
 @media(prefers-reduced-motion:reduce){.transparency-star{animation:none}.transparency-details details>p{animation:none}.transparency-details summary b{transition:none}}
+
+
+/* Navegación compacta: logo como regreso al inicio y menú de secciones */
+.site-header-logo{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.site-home-logo{transform-origin:center;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.site-header-logo:hover .site-home-logo,.site-header-logo:focus-visible .site-home-logo{transform:rotate(360deg)}
+.site-navigation{display:flex;align-items:center;gap:12px}
+.site-explore-wrap{position:relative}
+.site-explore-button,.site-bag-button{min-height:43px;display:inline-flex;align-items:center;justify-content:center;gap:13px;padding:0 19px;border:1px solid #d8c2a5;border-radius:999px;background:transparent;color:#641b32;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.site-explore-button:hover,.site-explore-button.is-open,.site-bag-button:hover{background:#641b32;border-color:#641b32;color:#fff}
+.site-explore-icon{font-size:17px;font-weight:400;line-height:1}
+.site-bag-button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.site-explore-menu{position:absolute;top:calc(100% + 14px);right:0;z-index:1000;width:min(340px,calc(100vw - 36px));padding:17px;background:#faf8f4;border:1px solid #e9e1d9;box-shadow:0 18px 50px #3b0d1d20;border-radius:14px;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .22s,transform .22s,visibility .22s}
+.site-explore-menu.is-open{opacity:1;visibility:visible;transform:translateY(0)}
+.site-explore-heading{padding:7px 9px 15px;border-bottom:1px solid #e9e1d9;display:grid;gap:5px}
+.site-explore-heading>span{font-size:9px;font-weight:700;letter-spacing:.17em;color:#9a6b72}
+.site-explore-heading small{font:italic 17px 'Cormorant Garamond',serif;color:#3b0d1d}
+.site-explore-menu>a{display:grid;grid-template-columns:30px minmax(0,1fr) 20px;align-items:center;gap:10px;padding:12px 9px;border-bottom:1px solid #eee7e1;transition:background .2s}
+.site-explore-menu>a:last-child{border-bottom:0}
+.site-explore-menu>a:hover{background:#f1eae3}
+.site-explore-number{color:#a58c87;font-size:9px;letter-spacing:.1em}
+.site-explore-copy{display:grid;gap:3px}
+.site-explore-copy b{color:#3b0d1d;font:600 17px 'Cormorant Garamond',serif}
+.site-explore-copy small{color:#766d6b;font-size:9px}
+.site-explore-arrow{color:#8d5362;font-size:14px;text-align:right}
+@media(max-width:760px){.site-navigation{display:none}.site-header{gap:12px}.site-home-logo{max-width:150px}}
+@media(prefers-reduced-motion:reduce){.site-home-logo,.site-explore-menu,.site-explore-menu>a{transition:none}}
