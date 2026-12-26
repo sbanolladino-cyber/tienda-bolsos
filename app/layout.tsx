@@ -41,7 +41,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   }
   return (
     <html lang="es">
-      <body>{children}<PurchasingTools enabled={purchasingEnabled} preview={preview}/><BagCursor /></body>
+      <body>{children}<PurchasingTools enabled={purchasingEnabled && !preview} preview={preview}/><BagCursor /></body>
     </html>
   );
 }
