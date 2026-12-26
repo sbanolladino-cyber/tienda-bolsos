@@ -156,7 +156,7 @@ export default function AdminDashboard({ email, fullName }: { email: string; ful
           <a href="/admin#colecciones-admin">Colecciones</a>
           <a href="/admin#pedidos">Pedidos</a>
           <a href="/admin#ajustes">Configuración</a>
-          <a href="/admin/vista-previa">Vista previa del área de compras ↗</a>
+          <a href="/admin/vista-previa/activar">Vista previa del área de compras ↗</a>
           <a href="/">Ver tienda ↗</a>
         </nav>
         <button className="logout" onClick={signOut}>Cerrar sesión</button>
@@ -166,7 +166,7 @@ export default function AdminDashboard({ email, fullName }: { email: string; ful
           <div><span className="eyebrow">Administración</span><h1>Hola{fullName ? " " + fullName : ""}, bienvenido.</h1></div>
           <span className="admin-user">{email}</span>
         </header>
-        <section className="admin-panel" style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:20,flexWrap:"wrap"}}><div><span className="eyebrow">Experiencia de compras</span><h2>Prueba el área de tu tía</h2><p>Explora el catálogo, selecciona colores y cantidades sin crear pedidos reales ni modificar el inventario.</p></div><a className="cta" href="/admin/vista-previa">Abrir vista previa ↗</a></section>
+        <section className="admin-panel" style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:20,flexWrap:"wrap"}}><div><span className="eyebrow">Experiencia de compras</span><h2>Prueba el área de tu tía</h2><p>Explora el catálogo, selecciona colores y cantidades sin crear pedidos reales ni modificar el inventario.</p></div><a className="cta" href="/admin/vista-previa/activar">Abrir vista previa ↗</a></section>
         <div className="admin-stats">
           <article><small>Productos registrados</small><strong>{products.length}</strong></article>
           <article><small>Productos publicados</small><strong>{products.filter((p) => p.published).length}</strong></article>
