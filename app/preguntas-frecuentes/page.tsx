@@ -13,7 +13,7 @@ export default function InfoPage() { return <main className="site">
 <h2>¿Cuánto cuesta el envío?</h2><p>Depende del destino. Te diremos el valor exacto por WhatsApp antes de confirmar.</p>
 <h2>¿Qué medios de pago aceptan?</h2><p>En Medellín hay pago contra entrega. En Bonafont puedes pagar en efectivo o por transferencia en el momento de la entrega, no antes. Para Riosucio confirmamos el medio de pago directamente antes de aceptar.</p>
 <h2>¿Los bolsos son fabricados por SOLVIBEL?</h2><p>No. Somos una tienda independiente que selecciona, compra y revende productos de diferentes proveedores. Lee <Link href="/nosotros">Nosotros</Link>.</p>
-<h2>¿Qué garantía tienen?</h2><p>Informamos un mes de garantía por defectos de fábrica. Consulta la <Link href="/cambios-y-devoluciones">política de cambios y garantías</Link>.</p>
+<h2>¿Qué garantía tienen?</h2><p>Atendemos solicitudes por defectos de fábrica reportadas durante el primer mes, sin reducir la garantía legal que corresponda al producto. Consulta la <Link href="/cambios-y-devoluciones">política de cambios y garantías</Link>.</p>
 <h2>¿Puedo devolver un bolso si cambio de opinión?</h2><p>Las compras a distancia pueden estar amparadas por el retracto legal, generalmente dentro de los cinco días hábiles siguientes a la entrega y sujeto a excepciones. Revisa la política completa.</p>
 <h2>¿Cómo contacto a SOLVIBEL?</h2><p>WhatsApp +57 321 652 2200 o solvibeltech@gmail.com. Visita <Link href="/contacto">Contacto</Link>.</p>
 <p className="legal-note">Para consultas o reclamaciones: WhatsApp +57 321 652 2200 · solvibeltech@gmail.com. Esta información no limita los derechos reconocidos por la legislación colombiana.</p><Link className="text-link" href="/">Volver a SOLVIBEL ↗</Link></div></section>
