@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import ProductExperience from "@/components/product-experience";
+import SiteHeader from "@/components/site-header";
 
 type ProductImage = { id: string; image_url: string; alt_text: string | null; sort_order: number };
 type ProductVariant = { id: string; color_name: string; color_hex: string | null; stock: number; active: boolean };
@@ -39,11 +40,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   return (
     <main className="site">
       <div className="topbar">SOLVIBEL · Una selección especial de bolsos y accesorios</div>
-      <header className="header">
-        <Link className="wordmark" href="/"><img className="brand-logo-image" src="/solvibel-logo.webp" alt="SOLVIBEL"/></Link>
-        <nav className="nav"><Link href="/#coleccion">Colección</Link><Link href="/#categorias">Categorías</Link><Link href="/nosotros">Nosotros</Link></nav>
-        <div className="actions"><Link className="bag-link" href="/carrito" aria-label="Abrir bolsa de compras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 8.5h13l1 12h-15l1-12Z"/><path d="M9 9V6.7a3 3 0 0 1 6 0V9"/></svg><span>Bolsa</span></Link></div>
-      </header>
+      <SiteHeader />
       <div className="breadcrumbs"><Link href="/">Inicio</Link> / Colección / {product.name}</div>
       <ProductExperience
         product={{ id: product.id, name: product.name, slug: product.slug, price: Number(product.price), image: images[0]?.image_url || "" }}
