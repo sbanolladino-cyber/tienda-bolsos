@@ -29,6 +29,35 @@ export default function AboutPage() {
       <article className="impact-card impact-care"><span className="impact-label">NUESTRO COMPROMISO</span><strong className="impact-number impact-word">CERCA<br/>DE TI</strong><h3>Atención cercana</h3><p>Te acompañamos para resolver tus dudas y confirmar disponibilidad y cobertura antes de finalizar tu pedido.</p><span className="impact-index">03 / 03</span></article>
     </section>
 
+    <section className="about-transparency" aria-labelledby="transparency-title">
+      <div className="transparency-topline"><span className="eyebrow">UNA ACLARACIÓN IMPORTANTE</span><span className="transparency-star" aria-hidden="true">✳</span></div>
+      <p className="transparency-pretitle">ANTES DE ELEGIR TU PRÓXIMO BOLSO</p>
+      <h2 id="transparency-title">Queremos que sepas<br/><em>quiénes somos.</em></h2>
+      <div className="transparency-main">
+        <span className="transparency-mark" aria-hidden="true">S.</span>
+        <div>
+          <h3>No somos los fabricantes ni los propietarios de las marcas o de los bolsos que ofrecemos.</h3>
+          <p>SOLVIBEL es una tienda independiente que selecciona, adquiere y revende bolsos de diferentes referencias y proveedores. Los productos que ves en esta página no son fabricados por nosotros ni esta web representa necesariamente a sus marcas.</p>
+          <p>Creamos este sitio para que nuestros clientes tengan una experiencia más cómoda, clara y organizada: puedan conocer las referencias disponibles, explorar opciones y gestionar sus pedidos de una manera sencilla. Somos el canal que facilita esa experiencia de compra.</p>
+        </div>
+      </div>
+      <div className="transparency-details">
+        <details>
+          <summary><span>01</span> ¿Qué papel cumple SOLVIBEL?<b aria-hidden="true">＋</b></summary>
+          <p>Actuamos como comerciantes revendedores independientes. Seleccionamos productos de terceros, los ofrecemos a nuestros clientes y acompañamos el proceso de compra y atención.</p>
+        </details>
+        <details>
+          <summary><span>02</span> ¿Para qué existe esta página?<b aria-hidden="true">＋</b></summary>
+          <p>Es nuestro espacio de catálogo y atención: facilita descubrir productos, consultar información y realizar pedidos. No es la página oficial de los fabricantes ni de las marcas que puedan aparecer en los productos.</p>
+        </details>
+        <details>
+          <summary><span>03</span> ¿Cómo compruebo un producto?<b aria-hidden="true">＋</b></summary>
+          <p>Puedes escribirnos antes de comprar para confirmar disponibilidad, características, precio y cobertura de entrega. Queremos que tengas la información clara antes de tomar tu decisión.</p>
+        </details>
+      </div>
+      <div className="transparency-signoff"><span>TRANSPARENCIA EN CADA COMPRA</span><span>Gracias por elegir SOLVIBEL ↗</span></div>
+    </section>
+
     <section className="about-journey">
       <div className="journey-heading"><span className="eyebrow">HASTA DÓNDE LLEGAMOS</span><h2>Seguimos abriendo<br/><em>caminos.</em></h2></div>
       <div className="journey-copy"><p>Hoy llegamos a los destinos que tenemos habilitados en nuestra tienda. Queremos ampliar esa cobertura poco a poco y acercar SOLVIBEL a nuevos lugares.</p><Link className="text-link" href="/#destinos">Conoce nuestra cobertura ↗</Link></div>
