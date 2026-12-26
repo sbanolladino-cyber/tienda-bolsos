@@ -63,6 +63,6 @@ export default function AboutPage() {
       <div className="journey-copy"><p>Hoy llegamos a los destinos que tenemos habilitados en nuestra tienda. Queremos ampliar esa cobertura poco a poco y acercar SOLVIBEL a nuevos lugares.</p><Link className="text-link" href="/#destinos">Conoce nuestra cobertura ↗</Link></div>
     </section>
     <section className="about-bottom"><span className="eyebrow">SOLVIBEL · COLOMBIA</span><h2>Tu próximo favorito<br/><em>te está esperando.</em></h2><Link className="text-link" href="/#coleccion">Explorar bolsos ↗</Link></section>
-    <footer className="footer"><Link className="wordmark" href="/"><img className="brand-logo-image" src="/solvibel-logo.webp" alt="SOLVIBEL"/></Link><span>© {new Date().getFullYear()} · SOLVIBEL</span><Link href="/politicas-de-privacidad">Políticas de privacidad</Link><Link href="/">Volver al inicio</Link></footer>
+    <footer className="footer"><Link className="wordmark" href="/"><img className="brand-logo-image" src="/solvibel-logo.webp" alt="SOLVIBEL"/></Link><span>© {new Date().getFullYear()} · SOLVIBEL</span><Link href="/contacto">Contacto</Link><Link href="/preguntas-frecuentes">Preguntas frecuentes</Link><Link href="/envios-y-entregas">Envíos y entregas</Link><Link href="/cambios-y-devoluciones">Cambios y garantías</Link><Link href="/terminos-y-condiciones">Términos y condiciones</Link><Link href="/politicas-de-privacidad">Políticas de privacidad</Link><Link href="/">Volver al inicio</Link></footer>
   </main>;
 }
