@@ -6,7 +6,8 @@ import { cookies } from "next/headers";
 export const metadata={title:"Tu bolsa | SOLVIBEL",description:"Revisa los bolsos que seleccionaste en SOLVIBEL."};
 export default async function CartPage(){
  let whatsapp="+573216522200";
- let purchasing=false;\n let preview=false;
+ let purchasing=false;
+ let preview=false;
  let catalog:{id:string;name:string;slug:string;reference:string|null;price:number;image:string;variants:{id:string;color_name:string;color_hex:string|null;stock:number}[]}[]=[];
  if(process.env.NEXT_PUBLIC_SUPABASE_URL&&process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY){
   try{
