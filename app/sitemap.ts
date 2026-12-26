@@ -10,5 +10,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   { url: base + "/categoria/ninos", lastModified: now, changeFrequency: "weekly", priority: 0.7 },
   { url: base + "/colecciones", lastModified: now, changeFrequency: "weekly", priority: 0.7 },
   { url: base + "/politicas-de-privacidad", lastModified: now, changeFrequency: "yearly", priority: 0.3 },
+  { url: base + "/terminos-y-condiciones", lastModified: now, changeFrequency: "yearly", priority: 0.3 },
+  { url: base + "/cambios-y-devoluciones", lastModified: now, changeFrequency: "yearly", priority: 0.4 },
+  { url: base + "/envios-y-entregas", lastModified: now, changeFrequency: "monthly", priority: 0.5 },
+  { url: base + "/preguntas-frecuentes", lastModified: now, changeFrequency: "monthly", priority: 0.6 },
+  { url: base + "/contacto", lastModified: now, changeFrequency: "monthly", priority: 0.5 },
  ];
 }
