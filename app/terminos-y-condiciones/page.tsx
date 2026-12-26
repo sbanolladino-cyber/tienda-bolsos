@@ -1,0 +1,19 @@
+import Link from "next/link";
+import SiteHeader from "@/components/site-header";
+export const metadata = { title: "Términos y condiciones | SOLVIBEL", description: "Condiciones de uso y compra en SOLVIBEL." };
+export default function InfoPage() { return <main className="site">
+<div className="topbar">SOLVIBEL · Información clara para cada compra</div><SiteHeader/>
+<div className="breadcrumbs"><Link href="/">Inicio</Link> / Términos y condiciones</div>
+<section className="legal-page"><div className="legal-heading"><span className="eyebrow">INFORMACIÓN DE COMPRA</span><h1>Términos y<br/><em>condiciones.</em></h1><p>Última actualización: 25 de diciembre de 2026</p></div>
+<div className="legal-content"><p>Al navegar por esta tienda o realizar un pedido aceptas estas condiciones, que explican cómo funciona SOLVIBEL.</p>
+<h2>1. Quiénes somos</h2><p>SOLVIBEL es una tienda independiente que comercializa y revende bolsos y accesorios de diferentes proveedores. No somos fabricantes ni propietarios de las marcas de terceros que puedan aparecer en los productos. Consulta <Link href="/nosotros">Nosotros</Link>.</p>
+<h2>2. Catálogo y disponibilidad</h2><p>Las fotografías, descripciones, colores y precios son información comercial de referencia. Pueden existir variaciones razonables de color por iluminación o pantalla. La disponibilidad se confirma antes de aceptar el pedido; agregar un producto al carrito no garantiza su reserva.</p>
+<h2>3. Cómo se realiza una compra</h2><p>El carrito organiza los productos y te permite continuar por WhatsApp. Antes de aceptar el pedido confirmaremos referencias, cantidades, precio, disponibilidad, destino, costo de envío, medio de pago y plazo estimado. El pedido se considera confirmado cuando ambas partes aceptan esos datos.</p>
+<h2>4. Precios y pagos</h2><p>Los precios se expresan en pesos colombianos (COP). El envío depende del destino y su valor se informa antes de confirmar. En Medellín hay pago contra entrega. En Bonafont se puede pagar en efectivo o mediante transferencia al momento de la entrega, no por anticipado. Para Riosucio, el medio de pago se confirma directamente antes de aceptar el pedido.</p>
+<h2>5. Entregas</h2><p>La cobertura vigente es Medellín, Riosucio y Bonafont. El tiempo habitual estimado es de 2 a 5 días hábiles, sujeto a confirmación de ruta y logística. El plazo concreto se comunica antes de confirmar.</p>
+<h2>6. Garantías y retracto</h2><p>Se respetan los derechos de garantía legal, retracto y demás derechos del consumidor cuando resulten aplicables. Consulta la <Link href="/cambios-y-devoluciones">Política de cambios, garantías y devoluciones</Link>. Ninguna condición limita derechos irrenunciables.</p>
+<h2>7. Uso del sitio</h2><p>Te comprometes a proporcionar información correcta para gestionar el pedido y a utilizar el sitio de forma lícita, sin afectar su seguridad o funcionamiento.</p>
+<h2>8. Atención y modificaciones</h2><p>Podemos actualizar estas condiciones cuando cambien la operación o las normas. Las condiciones específicas de cada pedido serán las informadas y aceptadas antes de confirmarlo.</p>
+<h2>9. Normativa</h2><p>Se aplican las leyes de Colombia, especialmente la Ley 1480 de 2011 y sus modificaciones.</p>
+<p className="legal-note">Para consultas o reclamaciones: WhatsApp +57 321 652 2200 · solvibeltech@gmail.com. Esta información no limita los derechos reconocidos por la legislación colombiana.</p><Link className="text-link" href="/">Volver a SOLVIBEL ↗</Link></div></section>
+<footer className="footer"><Link className="wordmark" href="/"><img className="brand-logo-image" src="/solvibel-logo.webp" alt="SOLVIBEL"/></Link><span>© {new Date().getFullYear()} · SOLVIBEL</span><Link href="/nosotros">Nosotros</Link><Link href="/contacto">Contacto</Link><Link href="/terminos-y-condiciones">Términos</Link><Link href="/politicas-de-privacidad">Privacidad</Link><Link href="/">Inicio</Link></footer></main>; }
